@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-language" content="id">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="../sprite/favicon.ico" type="image/x-icon">
+    <title>MoeChoice 2026 — Nogizaka46 Indonesia Fans' Choice</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Shippori+Mincho+B1:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style_nogichoice.css">
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/firebase-init.js"></script>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <p id="loading-text">Memuat data...</p>
+    </div>
+
+    <div id="opening-splash" class="opening-splash hidden">
+        <img src="https://ik.imagekit.io/moearchive/poll/nifc.png" alt="Nogizaka46 Indonesia Fans' Choice" class="opening-splash-logo" width="512" height="449">
+    </div>
+
+    <div class="nogi-choice-container" id="main-app">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="stage-stepper" id="stage-stepper"></div>
+
+        <main class="page-content" id="page-content"></main>
+
+        <div id="mini-tray-floating" class="mini-tray-floating hidden">
+            <button type="button" id="mini-tray-toggle" class="mini-tray-toggle" aria-label="Sembunyikan atau tampilkan daftar pilihan">
+                <span id="mini-tray-arrow" class="mini-tray-arrow">▼</span>
+            </button>
+            <div id="mini-selected-tray" class="mini-selected-tray"></div>
+        </div>
+
+        <footer class="nav-controls hidden" id="nav-controls">
+            <div class="nav-left-group">
+                <button id="btn-prev" class="btn-nav btn-secondary hidden">KEMBALI</button>
+                <button id="btn-reset" class="btn-nav btn-reset hidden" type="button"><i class="fas fa-rotate-left"></i> RESET</button>
+            </div>
+            <div class="nav-right-group">
+                <div id="selection-indicator" class="selection-indicator"></div>
+                <div class="next-btn-wrapper">
+                    <div id="next-bubble" class="next-bubble hidden">Kamu boleh Next, tapi bisa maksimal 10</div>
+                    <button id="btn-next" class="btn-nav btn-primary">MULAI</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="center-modal" class="moe-modal hidden">
+        <div class="moe-modal-card center-modal-card">
+            <button type="button" class="moe-modal-close" id="center-modal-close">&times;</button>
+            <h3 id="center-modal-title"></h3>
+            <p class="moe-modal-sub" id="center-modal-sub"></p>
+            <div id="center-modal-list" class="center-singles-grid"></div>
+        </div>
+    </div>
+
+    <div id="reset-modal" class="moe-modal hidden">
+        <div class="moe-modal-card reset-modal-card">
+            <button type="button" class="moe-modal-close" id="reset-modal-close">&times;</button>
+            <h3>Reset Pilihan?</h3>
+            <p class="moe-modal-sub">Apakah kamu yakin ingin mereset semua pilihan pada kategori ini? Pilihan di kategori lain tidak akan terpengaruh.</p>
+            <div class="reset-modal-actions">
+                <button type="button" class="btn-nav btn-secondary" id="reset-cancel-btn">Batal</button>
+                <button type="button" class="btn-nav btn-danger" id="reset-confirm-btn">Ya, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-notice" class="toast-notice hidden"></div>
+
+    <script src="js/script_nogichoice.js"></script>
+</body>
+</html>
