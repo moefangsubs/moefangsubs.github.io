@@ -89,7 +89,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (statusRes.status === 'SUDAH_VOTE') {
-                await renderResultsView();
+                if (userStatus === 'admin') {
+                    await renderResultsView();
+                } else {
+                    renderAlreadyVotedView();
+                }
                 loadingScreen.style.display = 'none';
                 return;
             }
@@ -1370,7 +1374,34 @@ async function handleFinalSubmit() {
     }
 }
 
+function renderAlreadyVotedView() {
+    const mainApp = document.getElementById('main-app');
+    const pageContent = document.getElementById('page-content');
+    const navControls = document.getElementById('nav-controls');
+    const stepper = document.getElementById('stage-stepper');
+
+    if (mainApp) mainApp.style.maxWidth = '';
+    if (navControls) navControls.classList.add('hidden');
+    hideMiniTrayFloating();
+    if (stepper) stepper.classList.add('hidden');
+
+    pageContent.innerHTML = `
+        <div class="intro-box">
+            <h1 class="intro-title">Vote Sudah Dilakukan</h1>
+            <div class="intro-text">Terima kasih! Akun kamu sudah mengirimkan suara pada MoeChoice 2026 dan setiap akun hanya dapat melakukan voting satu kali.</div>
+            <div style="margin-top:20px;text-align:center;">
+                <a href="sitemap.html" class="btn-nav btn-primary" style="display:inline-block;">Kembali ke Sitemap</a>
+            </div>
+        </div>
+    `;
+}
+
 async function renderResultsView() {
+    if (userStatus !== 'admin') {
+        renderAlreadyVotedView();
+        return;
+    }
+
     const mainApp = document.getElementById('main-app');
     const pageContent = document.getElementById('page-content');
     const navControls = document.getElementById('nav-controls');
