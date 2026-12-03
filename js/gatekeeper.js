@@ -1,7 +1,7 @@
 // ----------------------
 // Gatekeeper Config
 // ----------------------
-const MOECHOICE_API_URL = 'https://full.diskon.cloud/~moefa404/store/data/moechoice/api.php';
+const MOECHOICE_API_URL = 'https://site.diskon.cloud/~moefa404/store/data/moechoice/api.php';
 
 async function checkMoeChoiceAccess(user, currentPage) {
     if (!user) {
