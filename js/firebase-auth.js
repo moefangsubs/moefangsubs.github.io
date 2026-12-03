@@ -31,6 +31,8 @@ async function verifyMoeChoiceGatekeeper(user) {
 
         if (data.status === 'BELUM_VOTE') {
             window.location.replace('vote.html');
+        } else if (data.status === 'SUDAH_VOTE' && data.canRevote) {
+            injectMoeChoiceRevoteBanner();
         }
     } catch (err) {
         console.error('Gatekeeper MoeChoice error:', err);
@@ -106,3 +108,84 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+
+function injectMoeChoiceRevoteBanner() {
+    if (document.getElementById('moechoice-revote-banner')) return;
+
+    const style = document.createElement('style');
+    style.textContent = `
+        #moechoice-revote-banner {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 9500;
+            background: linear-gradient(135deg, #440079, #7000c7);
+            color: #ffffff;
+            border: 2px solid #d9a7ff;
+            border-radius: 16px;
+            padding: 14px 16px;
+            max-width: 310px;
+            box-shadow: 0 12px 30px rgba(68, 0, 121, 0.38);
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        #moechoice-revote-banner .revote-banner-title {
+            font-weight: 800;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        #moechoice-revote-banner .revote-banner-desc {
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: #f3e8ff;
+        }
+        #moechoice-revote-banner .revote-banner-btn {
+            display: inline-block;
+            text-align: center;
+            background: #ffffff;
+            color: #440079;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 8px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: transform 0.18s ease, background-color 0.18s ease;
+        }
+        #moechoice-revote-banner .revote-banner-btn:hover {
+            background: #f3e8ff;
+            transform: translateY(-1px);
+        }
+        #moechoice-revote-banner .revote-banner-close {
+            background: none;
+            border: none;
+            color: #e9d5ff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0 4px;
+            line-height: 1;
+        }
+    `;
+    document.head.appendChild(style);
+
+    const banner = document.createElement('div');
+    banner.id = 'moechoice-revote-banner';
+    banner.innerHTML = `
+        <div class="revote-banner-title">
+            <span>MoeChoice 2026 — Re-Vote</span>
+            <button type="button" class="revote-banner-close" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="revote-banner-desc">Database lagu baru telah diperbarui! Kamu memiliki 1x kesempatan untuk mengubah pilihanmu.</div>
+        <a href="vote.html" class="revote-banner-btn">RE-VOTE SEKARANG &raquo;</a>
+    `;
+    document.body.appendChild(banner);
+
+    banner.querySelector('.revote-banner-close').addEventListener('click', () => {
+        banner.remove();
+    });
+}
