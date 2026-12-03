@@ -1,7 +1,7 @@
 // ----------------------
 // MoeChoice 2026 Frontend
 // ----------------------
-const API_BASE_URL = 'https://full.diskon.cloud/~moefa404/store/data/moechoice/api.php';
+const API_BASE_URL = 'https://site.diskon.cloud/~moefa404/store/data/moechoice/api.php';
 const DRAFT_STORAGE_KEY = 'moechoice_2026_draft_v3';
 
 let currentUser = null;
