@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 async function fetchStreamDataCached(cacheKey) {
     if (!globalStreamCache[cacheKey]) {
-        globalStreamCache[cacheKey] = fetch(`https://full.diskon.cloud/~moefa404/store/data/sr/${cacheKey}.json`)
+        globalStreamCache[cacheKey] = fetch(`https://site.diskon.cloud/~moefa404/store/data/sr/${cacheKey}.json`)
             .then(res => res.ok ? res.json() : [])
             .catch(() => []);
     }
@@ -59,7 +59,7 @@ async function checkAbsoluteFirst(memberName, streamType, sYear) {
 async function loadNoteData() {
     try {
         const cacheBuster = `?v=${new Date().getTime()}`;
-        const res = await fetch(`https://full.diskon.cloud/~moefa404/store/data/sr_detail_note.json${cacheBuster}`);
+        const res = await fetch(`https://site.diskon.cloud/~moefa404/store/data/sr_detail_note.json${cacheBuster}`);
         if (res.ok) {
             noteDB = await res.json();
         }
@@ -72,7 +72,7 @@ async function loadNoteData() {
 async function loadNekojitaData() {
     try {
         const cacheBuster = `?v=${new Date().getTime()}`;
-        const res = await fetch(`https://full.diskon.cloud/~moefa404/store/data/sr_detail_nekojita.json${cacheBuster}`);
+        const res = await fetch(`https://site.diskon.cloud/~moefa404/store/data/sr_detail_nekojita.json${cacheBuster}`);
         if (res.ok) {
             nekojitaDB = await res.json();
         }
