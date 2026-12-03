@@ -1,7 +1,7 @@
 // ----------------------------------------------------
 // Global Configuration & Constants
 // ----------------------------------------------------
-const CWP_BASE_URL = 'https://full.diskon.cloud/~moefa404/store/data/blog';
+const CWP_BASE_URL = 'https://site.diskon.cloud/~moefa404/store/data/blog';
 const MEMBERS_JSON_URL = '../store/member/members.json';
 
 const ICON_EYE = '../sprite/element/eye_show.svg';
