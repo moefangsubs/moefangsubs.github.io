@@ -4,12 +4,15 @@
 const API_BASE_URL = 'https://site.diskon.cloud/~moefa404/store/data/moechoice/api.php';
 const DRAFT_STORAGE_KEY = 'moechoice_2026_draft_v3';
 
+const MAX_COMMENT_LENGTH = 280;
 let currentUser = null;
 let currentIdToken = '';
 let userStatus = 'voter';
+let isRevoteMode = false;
 let pollCategories = [];
 let currentStepIndex = 0;
 let selections = {};
+let itemComments = {};
 let showGraduatedState = {};
 let customVarietyRows = [];
 let customCombos = [];
@@ -88,14 +91,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 userStatus = statusRes.role;
             }
 
-            if (statusRes.status === 'SUDAH_VOTE') {
+            if (statusRes.status === 'REVOTE_DONE') {
                 if (userStatus === 'admin') {
                     await renderResultsView();
                 } else {
-                    renderAlreadyVotedView();
+                    renderAlreadyVotedView(true);
                 }
                 loadingScreen.style.display = 'none';
                 return;
+            }
+
+            if (statusRes.status === 'SUDAH_VOTE') {
+                if (userStatus === 'admin') {
+                    await renderResultsView();
+                    loadingScreen.style.display = 'none';
+                    return;
+                }
+                if (!statusRes.canRevote) {
+                    renderAlreadyVotedView(false);
+                    loadingScreen.style.display = 'none';
+                    return;
+                }
+                isRevoteMode = true;
             }
 
             const initRes = await callBackend('get_categories', {
@@ -108,7 +125,20 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             pollCategories = initRes.categories || [];
-            loadDraftFromStorage();
+
+            if (isRevoteMode) {
+                selections = (statusRes.previousSelections && typeof statusRes.previousSelections === 'object')
+                    ? JSON.parse(JSON.stringify(statusRes.previousSelections))
+                    : {};
+                itemComments = (statusRes.previousComments && typeof statusRes.previousComments === 'object')
+                    ? JSON.parse(JSON.stringify(statusRes.previousComments))
+                    : {};
+                hydrateCustomItemsFromSelections();
+                loadDraftFromStorage(true);
+            } else {
+                loadDraftFromStorage(false);
+            }
+
             loadingScreen.style.display = 'none';
             playOpeningSplashThenIntro();
         } catch (err) {
@@ -194,28 +224,84 @@ async function callBackend(action, payload = {}) {
     return await response.json();
 }
 
-function loadDraftFromStorage() {
+function hydrateCustomItemsFromSelections() {
+    const varietyCat = pollCategories.find(c => c.id === 'cat_variety_show');
+    if (varietyCat) {
+        const officialSet = new Set((varietyCat.items || []).map(it => it.id));
+        const chosenVariety = selections['cat_variety_show'] || [];
+        const customVars = chosenVariety.filter(id => !officialSet.has(id)).slice(0, 5);
+        if (customVars.length > 0) {
+            customVarietyRows = customVars;
+        }
+    }
+
+    const comboCat = pollCategories.find(c => c.id === 'cat_combination');
+    if (comboCat) {
+        const officialComboSet = new Set((comboCat.items || []).map(it => it.id));
+        const memberOpts = comboCat.comboMemberOptions || [];
+        const memberMap = {};
+        memberOpts.forEach(m => {
+            memberMap[m.romaji] = m;
+        });
+
+        const chosenCombos = selections['cat_combination'] || [];
+        chosenCombos.forEach(cid => {
+            if (!officialComboSet.has(cid) && !customCombos.some(cc => cc.id === cid)) {
+                const parts = cid.split(' x ').map(s => s.trim()).filter(Boolean);
+                const jpNames = parts.map(ro => memberMap[ro] ? memberMap[ro].jp : ro);
+                const photos = parts.map(ro => memberMap[ro] ? memberMap[ro].img : '').filter(Boolean);
+                customCombos.push({
+                    id: cid,
+                    title: parts.join(' × '),
+                    sub: jpNames.join('×'),
+                    img: '',
+                    fallbackImgs: photos
+                });
+            }
+        });
+    }
+}
+
+function getDraftKey() {
+    return `${DRAFT_STORAGE_KEY}_${isRevoteMode ? 'revote_' : ''}${currentUser.uid}`;
+}
+
+function loadDraftFromStorage(keepExisting = false) {
     try {
-        const raw = localStorage.getItem(`${DRAFT_STORAGE_KEY}_${currentUser.uid}`);
+        const raw = localStorage.getItem(getDraftKey());
         if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === 'object') {
-                selections = parsed.selections || {};
-                customVarietyRows = Array.isArray(parsed.customVarietyRows) ? parsed.customVarietyRows : [];
-                customCombos = Array.isArray(parsed.customCombos) ? parsed.customCombos : [];
+                if (parsed.selections && Object.keys(parsed.selections).length > 0) {
+                    selections = parsed.selections;
+                }
+                if (parsed.itemComments && typeof parsed.itemComments === 'object') {
+                    itemComments = parsed.itemComments;
+                }
+                if (Array.isArray(parsed.customVarietyRows) && parsed.customVarietyRows.length > 0) {
+                    customVarietyRows = parsed.customVarietyRows;
+                }
+                if (Array.isArray(parsed.customCombos) && parsed.customCombos.length > 0) {
+                    customCombos = parsed.customCombos;
+                }
+                hydrateCustomItemsFromSelections();
             }
         }
     } catch (e) {
-        selections = {};
-        customVarietyRows = [];
-        customCombos = [];
+        if (!keepExisting) {
+            selections = {};
+            itemComments = {};
+            customVarietyRows = [];
+            customCombos = [];
+        }
     }
 }
 
 function saveDraftToStorage() {
     try {
-        localStorage.setItem(`${DRAFT_STORAGE_KEY}_${currentUser.uid}`, JSON.stringify({
+        localStorage.setItem(getDraftKey(), JSON.stringify({
             selections: selections,
+            itemComments: itemComments,
             customVarietyRows: customVarietyRows,
             customCombos: customCombos
         }));
@@ -381,11 +467,16 @@ function renderPage(index, direction = 'next') {
         miniTray.innerHTML = '';
         hideMiniTrayFloating();
         nextBubble.classList.add('hidden');
+        const startLabel = isRevoteMode ? 'RE-VOTE' : 'MULAI VOTE';
+        const revoteBadgeHtml = isRevoteMode
+            ? `<div class="revote-mode-notice">Mode Re-Vote Aktif (1x Kesempatan) — Pilihan sebelumnya sudah dimuat otomatis dari database.</div>`
+            : '';
         pageContent.innerHTML = `
             <div class="intro-box">
+                ${revoteBadgeHtml}
                 <h1 class="intro-title">${escapeHtml(config.title)}</h1>
                 <div class="intro-text">${escapeHtml(config.desc)}</div>
-                <button type="button" id="btn-start-vote" class="btn-start-vote">MULAI VOTE <i class="fas fa-arrow-right"></i></button>
+                <button type="button" id="btn-start-vote" class="btn-start-vote">${startLabel} <i class="fas fa-arrow-right"></i></button>
             </div>
         `;
         const startBtn = document.getElementById('btn-start-vote');
@@ -400,7 +491,7 @@ function renderPage(index, direction = 'next') {
     btnReset.classList.toggle('hidden', config.type !== 'poll');
 
     if (config.type === 'finish') {
-        btnNext.textContent = 'KIRIM VOTE SEKARANG';
+        btnNext.textContent = isRevoteMode ? 'KIRIM RE-VOTE SEKARANG' : 'KIRIM VOTE SEKARANG';
         btnNext.disabled = false;
         indicatorEl.innerHTML = '';
         miniTray.innerHTML = '';
@@ -443,13 +534,31 @@ function renderFinishSummary(config) {
             summaryHTML += `<div class="review-empty-note">(Tidak ada pilihan / Dilewati)</div>`;
         } else {
             summaryHTML += `<ol class="review-category-list">`;
-            chosenIds.forEach(id => {
+            chosenIds.forEach((id, idx) => {
                 const meta = itemMap[id];
                 let label = meta ? meta.title : id;
                 if (meta && meta.memberRomaji) {
                     label = `${meta.memberRomaji} — ${meta.title}`;
                 }
-                summaryHTML += `<li>${escapeHtml(label)}</li>`;
+                const existingComment = (itemComments[cat.id] && itemComments[cat.id][id]) ? itemComments[cat.id][id] : '';
+                summaryHTML += `<li>`;
+                summaryHTML += `<div class="review-item-label">${escapeHtml(label)}</div>`;
+                if (idx < 5) {
+                    summaryHTML += `
+                        <div class="review-comment-box">
+                            <textarea
+                                class="review-comment-input"
+                                data-cat-id="${escapeHtml(cat.id)}"
+                                data-item-id="${escapeHtml(id)}"
+                                maxlength="${MAX_COMMENT_LENGTH}"
+                                rows="2"
+                                placeholder="Tulis alasan / komentar untuk peringkat #${idx + 1} (opsional, maks ${MAX_COMMENT_LENGTH} karakter)..."
+                            >${escapeHtml(existingComment)}</textarea>
+                            <div class="review-comment-counter">${existingComment.length}/${MAX_COMMENT_LENGTH}</div>
+                        </div>
+                    `;
+                }
+                summaryHTML += `</li>`;
             });
             summaryHTML += `</ol>`;
         }
@@ -457,9 +566,15 @@ function renderFinishSummary(config) {
     });
     summaryHTML += '</div>';
 
+    const finishHeading = isRevoteMode ? 'Konfirmasi & Kirim Re-Vote' : config.title;
+    const finishNotice = isRevoteMode
+        ? `<div class="revote-mode-notice">Perhatian: Re-vote hanya dapat dikirim <strong>1 kali</strong>. Setelah mengirim re-vote ini, pilihan kamu akan terkunci permanen.</div>`
+        : '';
+
     pageContent.innerHTML = `
         <div class="intro-box">
-            <h1 class="intro-title">${escapeHtml(config.title)}</h1>
+            ${finishNotice}
+            <h1 class="intro-title">${escapeHtml(finishHeading)}</h1>
             <div class="intro-text">${escapeHtml(config.desc)}</div>
         </div>
         ${summaryHTML}
@@ -472,6 +587,30 @@ function renderFinishSummary(config) {
                 editingFromFinish = true;
                 transitionToPage(targetIdx, 'edit');
             }
+        });
+    });
+
+    pageContent.querySelectorAll('.review-comment-input').forEach(textarea => {
+        textarea.addEventListener('input', () => {
+            const catId = textarea.dataset.catId;
+            const itemId = textarea.dataset.itemId;
+            if (textarea.value.length > MAX_COMMENT_LENGTH) {
+                textarea.value = textarea.value.slice(0, MAX_COMMENT_LENGTH);
+            }
+            const trimmed = textarea.value.trim();
+            if (!itemComments[catId]) {
+                itemComments[catId] = {};
+            }
+            if (trimmed === '') {
+                delete itemComments[catId][itemId];
+            } else {
+                itemComments[catId][itemId] = textarea.value;
+            }
+            const counter = textarea.parentElement.querySelector('.review-comment-counter');
+            if (counter) {
+                counter.textContent = `${textarea.value.length}/${MAX_COMMENT_LENGTH}`;
+            }
+            saveDraftToStorage();
         });
     });
 }
@@ -1345,36 +1484,53 @@ function updateValidationUI(config) {
 
 async function handleFinalSubmit() {
     const btnNext = document.getElementById('btn-next');
+    const defaultLabel = isRevoteMode ? 'KIRIM RE-VOTE SEKARANG' : 'KIRIM VOTE SEKARANG';
     btnNext.disabled = true;
-    btnNext.textContent = 'Menyimpan Vote...';
+    btnNext.textContent = isRevoteMode ? 'Menyimpan Re-Vote...' : 'Menyimpan Vote...';
+
+    const sanitizedComments = {};
+    Object.keys(selections).forEach(catId => {
+        const top5 = (selections[catId] || []).slice(0, 5);
+        top5.forEach(itemId => {
+            const rawTxt = (itemComments[catId] && itemComments[catId][itemId]) ? String(itemComments[catId][itemId]).trim() : '';
+            if (rawTxt !== '') {
+                if (!sanitizedComments[catId]) sanitizedComments[catId] = {};
+                sanitizedComments[catId][itemId] = rawTxt.slice(0, MAX_COMMENT_LENGTH);
+            }
+        });
+    });
 
     try {
         const res = await callBackend('submit_vote', {
             uid: currentUser.uid,
             email: currentUser.email,
             displayName: currentUser.displayName || '',
-            selections: selections
+            selections: selections,
+            comments: sanitizedComments
         });
 
         if (!res.success) {
             alert(res.message || 'Validasi gagal. Periksa kembali pilihanmu.');
             btnNext.disabled = false;
-            btnNext.textContent = 'KIRIM VOTE SEKARANG';
+            btnNext.textContent = defaultLabel;
             return;
         }
 
         localStorage.removeItem(`${DRAFT_STORAGE_KEY}_${currentUser.uid}`);
-        alert('Terima kasih! Voting kamu telah berhasil tercatat.');
+        localStorage.removeItem(`${DRAFT_STORAGE_KEY}_revote_${currentUser.uid}`);
+        alert(isRevoteMode
+            ? 'Terima kasih! Re-vote kamu telah berhasil diperbarui dan terkunci.'
+            : 'Terima kasih! Voting kamu telah berhasil tercatat.');
         window.location.replace('sitemap.html');
     } catch (err) {
         console.error(err);
         alert('Gagal mengirim vote ke server. Silakan coba lagi.');
         btnNext.disabled = false;
-        btnNext.textContent = 'KIRIM VOTE SEKARANG';
+        btnNext.textContent = defaultLabel;
     }
 }
 
-function renderAlreadyVotedView() {
+function renderAlreadyVotedView(isRevoteFinished = false) {
     const mainApp = document.getElementById('main-app');
     const pageContent = document.getElementById('page-content');
     const navControls = document.getElementById('nav-controls');
@@ -1385,15 +1541,67 @@ function renderAlreadyVotedView() {
     hideMiniTrayFloating();
     if (stepper) stepper.classList.add('hidden');
 
+    const heading = isRevoteFinished ? 'Re-Vote Sudah Dilakukan' : 'Vote Sudah Dilakukan';
+    const desc = isRevoteFinished
+        ? 'Terima kasih! Kamu sudah menggunakan kesempatan re-vote pada MoeChoice 2026. Setiap akun hanya dapat melakukan re-vote satu kali.'
+        : 'Terima kasih! Akun kamu sudah mengirimkan suara pada MoeChoice 2026 dan setiap akun hanya dapat melakukan voting satu kali.';
+
     pageContent.innerHTML = `
         <div class="intro-box">
-            <h1 class="intro-title">Vote Sudah Dilakukan</h1>
-            <div class="intro-text">Terima kasih! Akun kamu sudah mengirimkan suara pada MoeChoice 2026 dan setiap akun hanya dapat melakukan voting satu kali.</div>
+            <h1 class="intro-title">${heading}</h1>
+            <div class="intro-text">${desc}</div>
             <div style="margin-top:20px;text-align:center;">
                 <a href="sitemap.html" class="btn-nav btn-primary" style="display:inline-block;">Kembali ke Sitemap</a>
             </div>
         </div>
     `;
+}
+
+function getResultImgAspectClass(catId) {
+    const portraitIds = new Set([
+        'cat_fav_member',
+        'cat_center_single',
+        'cat_visual_queen',
+        'cat_variety_ace',
+        'cat_ikemen',
+        'cat_imouto',
+        'cat_istriable',
+        'cat_photobook',
+        'cat_seifuku'
+    ]);
+    if (catId === 'cat_seifuku') return 'aspect-uniform';
+    if (portraitIds.has(catId)) return 'aspect-portrait';
+    return 'aspect-wide';
+}
+
+function supportsResultVisualGrid(catId) {
+    const visualGridIds = new Set([
+        'cat_fav_member',
+        'cat_center_single',
+        'cat_visual_queen',
+        'cat_variety_ace',
+        'cat_ikemen',
+        'cat_imouto',
+        'cat_istriable',
+        'cat_main_new',
+        'cat_main_all',
+        'cat_under_new',
+        'cat_under_all',
+        'cat_solo_song',
+        'cat_unit_new',
+        'cat_unit_all',
+        'cat_gen2_song',
+        'cat_gen3_song',
+        'cat_gen4_song',
+        'cat_gen5_song',
+        'cat_gen6_song',
+        'cat_mv_new',
+        'cat_mv_all',
+        'cat_seifuku',
+        'cat_photobook',
+        'cat_combination'
+    ]);
+    return visualGridIds.has(catId);
 }
 
 async function renderResultsView() {
@@ -1424,66 +1632,230 @@ async function renderResultsView() {
 
     const categoriesResult = res.results || [];
     let currentSlide = 0;
+    let restViewMode = 'text';
 
     pageContent.innerHTML = `
-        ${res.totalVoters !== undefined ? `<div style="margin-bottom:10px;color:var(--moe);font-weight:700;text-align:center;">Total Voters: ${res.totalVoters}</div>` : ''}
-        <div class="result-container-wrapper">
-            <button id="res-prev" class="result-nav-btn">&#10094;</button>
-            <div class="result-slides" id="result-slides"></div>
-            <button id="res-next" class="result-nav-btn">&#10095;</button>
+        <div class="res-top-bar">
+            ${res.totalVoters !== undefined ? `<div class="res-total-voters">Total Voters: ${res.totalVoters}</div>` : ''}
+            <div class="res-nav-header">
+                <button type="button" id="res-prev" class="result-nav-btn" aria-label="Kategori Sebelumnya">&#10094;</button>
+                <div class="res-slide-counter" id="res-slide-counter"></div>
+                <button type="button" id="res-next" class="result-nav-btn" aria-label="Kategori Berikutnya">&#10095;</button>
+            </div>
         </div>
-        <div style="margin-top:20px;text-align:center;">
+        <div class="result-container-wrapper">
+            <div class="result-stage" id="result-stage"></div>
+        </div>
+        <div style="margin-top:24px;text-align:center;">
             <a href="sitemap.html" class="btn-nav btn-primary" style="display:inline-block;">Kembali ke Sitemap</a>
         </div>
     `;
 
-    const slidesEl = document.getElementById('result-slides');
-    categoriesResult.forEach(cat => {
-        const slide = document.createElement('div');
-        slide.className = 'result-slide';
+    const stageEl = document.getElementById('result-stage');
+    const counterEl = document.getElementById('res-slide-counter');
 
-        const top3 = cat.ranking.slice(0, 3);
-        const rank45 = cat.ranking.slice(3, 5);
-        const rest = cat.ranking.slice(5, 15);
+    const buildRestSectionHtml = (cat, rest, aspectCls, animate) => {
+        if (!rest.length) return '';
+        const hasVisualOption = supportsResultVisualGrid(cat.id) && rest.some(r => !!r.img);
+        const activeMode = hasVisualOption ? restViewMode : 'text';
 
-        const renderPodiumCard = (row) => `
-            <div class="podium-card rank-${row.rank}">
-                <div class="rank-badge">#${row.rank}</div>
-                ${row.img ? `<div class="podium-img-wrapper"><img src="${escapeHtml(row.img)}" onerror="this.src='https://ik.imagekit.io/moearchive/poll/nogi.png'"></div>` : ''}
-                <div class="podium-name">${escapeHtml(row.title)}</div>
-                <div class="podium-votes">${row.score} Poin</div>
+        const toggleToolbar = hasVisualOption ? `
+            <div class="res-rest-toolbar ${animate ? 'res-stagger-item' : ''}">
+                <span class="res-rest-label">Peringkat #6 dst:</span>
+                <div class="res-view-toggle-group">
+                    <button type="button" class="res-view-toggle-btn ${activeMode === 'text' ? 'active' : ''}" data-view-mode="text">
+                        <i class="fas fa-list"></i> Daftar Teks
+                    </button>
+                    <button type="button" class="res-view-toggle-btn ${activeMode === 'visual' ? 'active' : ''}" data-view-mode="visual">
+                        <i class="fas fa-th-large"></i> Kartu Foto
+                    </button>
+                </div>
             </div>
-        `;
+        ` : '';
 
-        slide.innerHTML = `
-            <h2 class="res-title">${escapeHtml(cat.title)}</h2>
-            <div class="podium-container">${top3.map(renderPodiumCard).join('')}</div>
-            ${rank45.length ? `<div class="podium-row-2">${rank45.map(renderPodiumCard).join('')}</div>` : ''}
-            ${rest.length ? `
-                <div class="result-list-container">
+        if (activeMode === 'visual') {
+            return `
+                ${toggleToolbar}
+                <div class="res-rest-visual-grid">
                     ${rest.map(r => `
-                        <div class="res-list-item">
-                            <span>#${r.rank} ${escapeHtml(r.title)}</span>
-                            <strong>${r.score} Poin</strong>
+                        <div class="res-visual-card ${aspectCls} ${animate ? 'res-stagger-item' : ''}">
+                            <div class="res-visual-rank">#${r.rank}</div>
+                            ${r.img ? `
+                                <div class="res-visual-img-wrap ${aspectCls}">
+                                    <img src="${escapeHtml(r.img)}" loading="lazy" onerror="this.src='https://ik.imagekit.io/moearchive/poll/nogi.png'">
+                                </div>
+                            ` : ''}
+                            <div class="res-visual-name">${escapeHtml(r.title)}</div>
+                            <div class="res-visual-score">${r.score}</div>
                         </div>
                     `).join('')}
                 </div>
-            ` : ''}
-        `;
-        slidesEl.appendChild(slide);
-    });
+            `;
+        }
 
-    const updateSlide = () => {
-        slidesEl.style.transform = `translateX(-${currentSlide * 100}%)`;
+        return `
+            ${toggleToolbar}
+            <div class="result-list-container ${animate ? 'res-stagger-item' : ''}">
+                ${rest.map(r => `
+                    <div class="res-list-item ${animate ? 'res-stagger-item' : ''}">
+                        <span class="res-list-left">
+                            <span class="res-list-rank">#${r.rank}</span>
+                            <span class="res-list-name">${escapeHtml(r.title)}</span>
+                        </span>
+                        <span class="res-list-score">${r.score}</span>
+                    </div>
+                `).join('')}
+            </div>
+        `;
     };
 
-    document.getElementById('res-prev').addEventListener('click', () => {
+    const buildTopCommentsHtml = (top5List, animate) => {
+        const blocks = top5List.filter(row => Array.isArray(row.comments) && row.comments.length > 0);
+        if (!blocks.length) return '';
+        return `
+            <div class="res-comments-section ${animate ? 'res-stagger-item' : ''}">
+                <h4 class="res-comments-heading">Komentar & Alasan Pemilih (Top 5)</h4>
+                <div class="res-comments-grid">
+                    ${blocks.map(row => `
+                        <div class="res-comment-card">
+                            <div class="res-comment-item-title">#${row.rank} ${escapeHtml(row.title)} (${row.comments.length})</div>
+                            <ul class="res-comment-list">
+                                ${row.comments.map(c => `
+                                    <li>
+                                        <span class="res-comment-author">${escapeHtml(c.user)}:</span>
+                                        <span class="res-comment-body">"${escapeHtml(c.text)}"</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    };
+
+    const bindRestToggleButtons = () => {
+        stageEl.querySelectorAll('.res-view-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const chosen = btn.dataset.viewMode;
+                if (chosen && chosen !== restViewMode) {
+                    restViewMode = chosen;
+                    renderCurrentSlide(false);
+                }
+            });
+        });
+    };
+
+    const renderCurrentSlide = (animate = true) => {
+        const cat = categoriesResult[currentSlide];
+        if (!cat) return;
+
+        if (counterEl) {
+            counterEl.textContent = `${currentSlide + 1} / ${categoriesResult.length}`;
+        }
+
+        const ranking = Array.isArray(cat.ranking) ? cat.ranking : [];
+        const top3 = ranking.slice(0, 3);
+        const rank45 = ranking.slice(3, 5);
+        const rest = ranking.slice(5);
+        const aspectCls = getResultImgAspectClass(cat.id);
+
+        const renderPodiumCard = (row, slotIndex) => {
+            const posCls = `podium-slot-${slotIndex + 1}`;
+            const rankNum = row.rank;
+            const glowCls = rankNum === 1 ? 'res-glow-gold'
+                : rankNum === 2 ? 'res-glow-silver'
+                : rankNum === 3 ? 'res-glow-bronze'
+                : (rankNum === 4 || rankNum === 5) ? 'res-glow-blue'
+                : '';
+
+            return `
+                <div class="podium-card ${posCls} ${glowCls} ${animate ? 'res-stagger-item' : ''}">
+                    <div class="rank-badge">#${rankNum}</div>
+                    ${row.img ? `
+                        <div class="podium-img-wrapper ${aspectCls}">
+                            <img src="${escapeHtml(row.img)}" loading="lazy" onerror="this.src='https://ik.imagekit.io/moearchive/poll/nogi.png'">
+                        </div>
+                    ` : ''}
+                    <div class="podium-name">${escapeHtml(row.title)}</div>
+                    <div class="podium-score-pill">
+                        <span class="podium-score-num">${row.score}</span>
+                    </div>
+                </div>
+            `;
+        };
+
+        stageEl.innerHTML = `
+            <div class="result-slide">
+                <h2 class="res-title ${animate ? 'res-stagger-item' : ''}">${escapeHtml(cat.title)}</h2>
+                <div class="podium-container">
+                    ${top3.map((row, idx) => renderPodiumCard(row, idx)).join('')}
+                </div>
+                ${rank45.length ? `
+                    <div class="podium-row-2">
+                        ${rank45.map((row, idx) => renderPodiumCard(row, idx + 3)).join('')}
+                    </div>
+                ` : ''}
+                ${buildTopCommentsHtml(ranking.slice(0, 5), animate)}
+                ${buildRestSectionHtml(cat, rest, aspectCls, animate)}
+            </div>
+        `;
+
+        if (animate) {
+            const staggerNodes = stageEl.querySelectorAll('.res-stagger-item');
+            staggerNodes.forEach((node, i) => {
+                node.style.animationDelay = `${Math.min(i * 65, 1100)}ms`;
+            });
+        }
+
+        bindRestToggleButtons();
+    };
+
+    const goPrevSlide = () => {
         currentSlide = currentSlide > 0 ? currentSlide - 1 : categoriesResult.length - 1;
-        updateSlide();
-    });
-    document.getElementById('res-next').addEventListener('click', () => {
+        renderCurrentSlide(true);
+    };
+
+    const goNextSlide = () => {
         currentSlide = currentSlide < categoriesResult.length - 1 ? currentSlide + 1 : 0;
-        updateSlide();
+        renderCurrentSlide(true);
+    };
+
+    renderCurrentSlide(true);
+
+    document.getElementById('res-prev').addEventListener('click', goPrevSlide);
+    document.getElementById('res-next').addEventListener('click', goNextSlide);
+
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let isSwiping = false;
+
+    stageEl.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, a')) return;
+        pointerStartX = e.clientX;
+        pointerStartY = e.clientY;
+        isSwiping = true;
+        stageEl.classList.add('is-grabbing');
+    });
+
+    stageEl.addEventListener('pointerup', (e) => {
+        if (!isSwiping) return;
+        isSwiping = false;
+        stageEl.classList.remove('is-grabbing');
+        const diffX = e.clientX - pointerStartX;
+        const diffY = e.clientY - pointerStartY;
+        if (Math.abs(diffX) > 55 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
+            if (diffX < 0) {
+                goNextSlide();
+            } else {
+                goPrevSlide();
+            }
+        }
+    });
+
+    stageEl.addEventListener('pointercancel', () => {
+        isSwiping = false;
+        stageEl.classList.remove('is-grabbing');
     });
 }
 
