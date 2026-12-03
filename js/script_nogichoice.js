@@ -1541,40 +1541,107 @@ function normalizeTrackTitle(str) {
         .replace(/[\s　・\-~～!！?？。、.,'"「」()（）…]/g, '');
 }
 
+function isValidArtistMatch(artistName, releaseKey) {
+    const artist = String(artistName || '').toLowerCase();
+    const rKey = String(releaseKey || '').toLowerCase();
+    if (rKey.startsWith('akb')) {
+        return (
+            artist.includes('akb48') ||
+            artist.includes('坂道akb') ||
+            artist.includes('sakamichi') ||
+            artist.includes('こじ坂') ||
+            artist.includes('kojizaka') ||
+            artist.includes('乃木坂46')
+        );
+    }
+    return (
+        artist.includes('乃木坂46') ||
+        artist.includes('nogizaka46') ||
+        artist.includes('honeyworks') ||
+        artist.includes('からあげ姉妹')
+    );
+}
+
+function pickBestItunesTrack(results, targetNorms, releaseKey) {
+    const playable = results.filter(r =>
+        r.previewUrl &&
+        !/off\s*vocal|instrumental|カラオケ/i.test(r.trackName || '')
+    );
+    if (playable.length === 0) return null;
+
+    const artistMatched = playable.filter(r => isValidArtistMatch(r.artistName, releaseKey));
+
+    for (const pool of [artistMatched, playable]) {
+        const exact = pool.find(r => {
+            const norm = normalizeTrackTitle(r.trackName);
+            return targetNorms.includes(norm);
+        });
+        if (exact) return exact.previewUrl;
+
+        const partial = pool.find(r => {
+            const norm = normalizeTrackTitle(r.trackName);
+            return targetNorms.some(tn => tn.length >= 3 && (norm.startsWith(tn) || tn.startsWith(norm)));
+        });
+        if (partial) return partial.previewUrl;
+    }
+
+    if (artistMatched.length > 0) {
+        const loose = artistMatched.find(r => {
+            const norm = normalizeTrackTitle(r.trackName);
+            return targetNorms.some(tn => tn.length >= 3 && (norm.includes(tn) || tn.includes(norm)));
+        });
+        if (loose) return loose.previewUrl;
+    }
+
+    return null;
+}
+
 async function fetchItunesPreviewUrl(item) {
     const cacheKey = item.id;
     if (previewUrlCache.has(cacheKey)) {
         return previewUrlCache.get(cacheKey);
     }
 
-    const targetJp = item.sub || item.title;
-    const targetNorm = normalizeTrackTitle(targetJp);
-    const queryText = `乃木坂46 ${targetJp}`;
-    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(queryText)}&country=JP&entity=song&limit=15`;
+    const targetJp = String(item.sub || item.title || '').trim();
+    const targetRo = String(item.title || '').trim();
+    const targetNorms = Array.from(new Set([
+        normalizeTrackTitle(targetJp),
+        normalizeTrackTitle(targetRo)
+    ].filter(Boolean)));
 
-    try {
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data && Array.isArray(data.results) && data.results.length > 0) {
-            const nogiResults = data.results.filter(r =>
-                r.previewUrl &&
-                r.artistName &&
-                r.artistName.includes('乃木坂46') &&
-                !/off\s*vocal|instrumental/i.test(r.trackName || '')
-            );
+    const rKey = String(item.releaseKey || '').toLowerCase();
+    const unitName = String(item.unitName || '').trim();
 
-            const exactMatch = nogiResults.find(r => normalizeTrackTitle(r.trackName) === targetNorm);
-            const partialMatch = nogiResults.find(r => {
-                const norm = normalizeTrackTitle(r.trackName);
-                return norm.includes(targetNorm) || targetNorm.includes(norm);
-            });
-
-            const match = exactMatch || partialMatch || nogiResults[0] || data.results.find(r => r.previewUrl);
-            const previewUrl = match ? match.previewUrl : null;
-            previewUrlCache.set(cacheKey, previewUrl);
-            return previewUrl;
+    const queries = [];
+    if (rKey.startsWith('akb')) {
+        if (unitName) queries.push(`${unitName} ${targetJp}`);
+        queries.push(`AKB48 ${targetJp}`);
+        queries.push(`坂道AKB ${targetJp}`);
+        queries.push(`${targetJp}`);
+    } else {
+        queries.push(`乃木坂46 ${targetJp}`);
+        if (targetRo && targetRo.toLowerCase() !== targetJp.toLowerCase()) {
+            queries.push(`乃木坂46 ${targetRo}`);
         }
-    } catch (e) {}
+        queries.push(`${targetJp}`);
+    }
+
+    const uniqueQueries = Array.from(new Set(queries));
+
+    for (const q of uniqueQueries) {
+        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=JP&entity=song&limit=20`;
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            if (data && Array.isArray(data.results) && data.results.length > 0) {
+                const matchedUrl = pickBestItunesTrack(data.results, targetNorms, rKey);
+                if (matchedUrl) {
+                    previewUrlCache.set(cacheKey, matchedUrl);
+                    return matchedUrl;
+                }
+            }
+        } catch (e) {}
+    }
 
     previewUrlCache.set(cacheKey, null);
     return null;
