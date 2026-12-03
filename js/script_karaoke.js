@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // -------------------------------------------------------------
     // Endpoint & Konfigurasi Lagu
     // -------------------------------------------------------------
-    const CWP_API = 'https://full.diskon.cloud/~moefa404/store/data/kara/get_karaoke_data.php';
+    const CWP_API = 'https://site.diskon.cloud/~moefa404/store/data/kara/get_karaoke_data.php';
     const IMAGEKIT_BASE = 'https://ik.imagekit.io/moearchive/singlealbum/v2/';
     const R2_BASE = 'https://pub-8af69fc04ebf496ba6cc9a127d03c7ad.r2.dev/';
 
@@ -260,7 +260,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Ribbed Volume
     function updateVolumeKnobUI(val) {
         const pct = 8 + (val * 84);
         if (volumeKnob) {
@@ -285,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadDataFromCWP(fileKey) {
         const urls = [
             `${CWP_API}?file=${fileKey}`,
-            `https://full.diskon.cloud/~moefa404/get_karaoke_data.php?file=${fileKey}`,
+            `https://site.diskon.cloud/~moefa404/get_karaoke_data.php?file=${fileKey}`,
             `../store/data/kara/${fileKey}.json`
         ];
         for (const u of urls) {
@@ -974,7 +973,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return lyricTargetCache.get(wipeArr);
         }
 
-        // Ambil titik pertama di mana suku kata baru tercapai
         const targets = [];
         let lastPct = -1;
 
@@ -988,7 +986,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Pastikan titik penutup 100% jika ada di akhir
         if (wipeArr.length > 0) {
             const lastRaw = wipeArr[wipeArr.length - 1];
             if (targets.length > 0 && Number(lastRaw[1]) >= 98.0 && targets[targets.length - 1][1] < 100.0) {
@@ -1008,7 +1005,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (curSec <= targets[0][0]) return targets[0][1];
         if (curSec >= targets[targets.length - 1][0]) return targets[targets.length - 1][1];
 
-        // Durasi wajar menyapu 1 suku kata (mora) saat bernyanyi: 0.28 detik
         const MAX_SYLLABLE_VOICE_DUR = 0.28;
 
         for (let i = 0; i < targets.length - 1; i++) {
@@ -1020,19 +1016,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (curSec >= t1 && curSec <= t2) {
                 const dt = t2 - t1;
 
-                // Jika ada jeda berhenti sejenak yang nyata (dt > 0.28s):
                 if (dt > MAX_SYLLABLE_VOICE_DUR) {
                     const voiceStartTime = t2 - MAX_SYLLABLE_VOICE_DUR;
                     if (curSec < voiceStartTime) {
-                        // KUNCI DIAM: Warna berhenti di batas karakter sebelumnya, TIDAK maju sendiri!
                         return p1;
                     } else {
-                        // MULAI MENYANYI: Menyapu mulus selama 0.28s ke karakter berikutnya, TIDAK melompat sekejap!
                         const ratio = (curSec - voiceStartTime) / MAX_SYLLABLE_VOICE_DUR;
                         return p1 + ratio * (p2 - p1);
                     }
                 } else {
-                    // Suku kata bersambung rapat normal: mengalir mulus penuh sepanjang selisih waktu
                     if (dt <= 0.001) return p2;
                     const ratio = (curSec - t1) / dt;
                     return p1 + ratio * (p2 - p1);
