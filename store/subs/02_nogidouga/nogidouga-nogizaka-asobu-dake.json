@@ -6,7 +6,8 @@
 	"availableEpisode": [
 		"17", "18",
 		"44a", "44b", "47", "48", "49", "50a", "50b",
-		"54", "58", "70", "71", "72", "76", "77", "77-bangai", "81", "83"
+		"54", "58", "70", "71", "72", "76", "77", "77-bangai",
+		"81", "83", "84"
 	],
 	"newUpdateCount": 2,
 	"IMGSitemap":"https://ik.imagekit.io/moearchive/menu-button/newbanner_var_asobudake.png",
@@ -275,6 +276,20 @@
 			"imageThumbD": "https://ik.imagekit.io/mLsKqNSuB/post/asobudake/asobudake83d.jpg",
 			"subLanguage": "Bahasa Indonesia",
 			"descEpisodeSynopsis": "Ide dari Ogawa Aya! Member tertua dan termuda dari tiap generasi dibagi ke dalam tim untuk bebas bermain dengan bujet 10.000 yen. Mulai dari jeritan di wahana taman bermain hingga berbelanja barang kembaran di mall.",
+			"nameShow": "乃木坂あそぶだけ"
+		},
+		"84": {
+			"descEpisode": "| Episode 84 後編",
+			"descOnAirDate": "7 Agustus 2026",
+			"memberParticipate": "池田瑛紗、岩本蓮加、大越ひなの、小川彩、川端晃菜、田村真佑、筒井あやめ、吉田綾乃クリスティー",
+			"linkTrakteer": "https://trakteer.id/moefangsubs/reward/nogizaka-asobu-dake-84-DiyDi",
+			"imageThumbBig": "https://ik.imagekit.io/mLsKqNSuB/post/asobudake/asobudake84.jpg",
+			"imageThumbA": "https://ik.imagekit.io/mLsKqNSuB/post/asobudake/asobudake84a.jpg",
+			"imageThumbB": "https://ik.imagekit.io/mLsKqNSuB/post/asobudake/asobudake84b.jpg",
+			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/asobudake/asobudake84c.jpg",
+			"imageThumbD": "https://ik.imagekit.io/mLsKqNSuB/post/asobudake/asobudake84d.jpg",
+			"subLanguage": "Bahasa Indonesia",
+			"descEpisodeSynopsis": "Kelanjutan dari episode sebelumnya, para member tertua dan termuda dari setiap generasi terus bermain sepuasnya dengan sisa anggaran 10.000 yen. Tim termuda menghadapi insiden tak terduga saat pembayaran, sementara tim tertua berbincang santai di atas bianglala sebelum kedua tim berkumpul untuk makan bersama dan melaporkan hasil penggunaan uang mereka.",
 			"nameShow": "乃木坂あそぶだけ"
 		}
 	}

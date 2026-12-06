@@ -1,5 +1,24 @@
 [
 	{
+	"date": "261206",
+	"updates": [
+		{"showId": "nogizaka-star-tanjou-six", "eps": "65"},
+		{"showId": "nogizaka-star-tanjou-six", "eps": "66"},
+		{"showId": "nogizaka-star-tanjou-six", "eps": "67"},
+		{"showId": "nogizaka-star-tanjou-six", "eps": "68"},
+		{"showId": "nogizaka-star-tanjou-six", "eps": "69"},
+		{"showId": "nogizaka-star-tanjou-six", "eps": "70"},
+		{"showId": "nogizaka-star-tanjou-six", "eps": "71"},
+		{"showId": "nogizaka-otameshichuu", "eps": "64"},
+		{"showId": "nogizaka-otameshichuu", "eps": "65"},
+		{"showId": "nogizaka-otameshichuu", "eps": "66"},
+		{"showId": "nogidouga-nogizaka-asobu-dake", "eps": "84"},
+		{"showId": "showroom", "eps": "78"},
+		{"showId": "showroom", "eps": "79"},
+		{"showId": "showroom", "eps": "80"}
+		]
+	},
+	{
 	"date": "261115",
 	"updates": [
 		{"showId": "showroom", "eps": "68"},
@@ -41,121 +60,6 @@
 		{"showId": "jpop-concert", "eps": "02"},
 		{"showId": "jpop-concert", "eps": "03"},
 		{"showId": "jpop-concert", "eps": "04"}
-		]
-	},
-	{
-	"date": "261020",
-	"updates": [
-		{"showId": "kintsukuroi", "eps": "01"},
-		{"showId": "death-game-ka", "eps": "01"},
-		{"showId": "death-game-ka", "eps": "02"},
-		{"showId": "death-game-ka", "eps": "03"},
-		{"showId": "death-game-ka", "eps": "04"},
-		{"showId": "death-game-ka", "eps": "05"},
-		{"showId": "death-game-ka", "eps": "06"},
-		{"showId": "death-game-ka", "eps": "07"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "01"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "02"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "03"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "04"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "05"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "06"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "07"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "08"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "09"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "10"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "11"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "12"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "13"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "14"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "15"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "16"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "17"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "18"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "19"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "20"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "21"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "22"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "23"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "24"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "25"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "26"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "27"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "28"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "29"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "30"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "31"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "32"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "33"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "34"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "35"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "36"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "37"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "38"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "39"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "40"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "41"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "42"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "43"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "44"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "45"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "46"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "47"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "48"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "49"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "50"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "51"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "52"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "53"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "54"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "55"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "56"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "57"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "58"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "59"},
-		{"showId": "yakyuu-shoujo-washio", "eps": "60"},
-		{"showId": "cupstar-shaberu-yatsura-wa-hara-ga-heru", "eps": "01"},
-		{"showId": "cupstar-shaberu-yatsura-wa-hara-ga-heru", "eps": "02"},
-		{"showId": "cupstar-shaberu-yatsura-wa-hara-ga-heru", "eps": "03"},
-		{"showId": "cupstar-shaberu-yatsura-wa-hara-ga-heru", "eps": "04"},
-		{"showId": "cupstar-shaberu-yatsura-wa-hara-ga-heru", "eps": "05"},
-		{"showId": "cupstar-shaberu-yatsura-wa-hara-ga-heru", "eps": "06"},
-		{"showId": "cupstar-shaberu-yatsura-wa-hara-ga-heru", "eps": "07"},
-		{"showId": "cupstar-shaberu-yatsura-wa-hara-ga-heru", "eps": "08"}
-		]
-	},
-	{
-	"date": "261011",
-	"updates": [
-		{"showId": "nogizaka-star-tanjou-six", "eps": "63"},
-		{"showId": "nogizaka-star-tanjou-six", "eps": "64"},
-		{"showId": "cupstar-nogisou", "eps": "01"},
-		{"showId": "cupstar-nogisou", "eps": "02"},
-		{"showId": "cupstar-nogisou", "eps": "03"},
-		{"showId": "cupstar-nogisou", "eps": "04"},
-		{"showId": "cupstar-nogisou", "eps": "05"},
-		{"showId": "cupstar-nogisou", "eps": "06"},
-		{"showId": "cupstar-nogisou", "eps": "07"},
-		{"showId": "cupstar-nogisou", "eps": "08"},
-		{"showId": "cupstar-nogisou", "eps": "09"},
-		{"showId": "cupstar-nogisou", "eps": "10"},
-		{"showId": "cupstar-nogisou", "eps": "11"},
-		{"showId": "graduation-concert", "eps": "13"},
-		{"showId": "graduation-concert", "eps": "14"}
-		]
-	},
-	{
-	"date": "261004",
-	"updates": [
-		{"showId": "nogidouga-nogizaka-asobu-dake", "eps": "77"},
-		{"showId": "nogidouga-nogizaka-asobu-dake", "eps": "77-bangai"},
-		{"showId": "nogidouga-nogizaka-asobu-dake", "eps": "83"}
-		]
-	},
-	{
-	"date": "261001",
-	"updates": [
-		{"showId": "under-live", "eps": "17"}
 		]
 	}
 ]
