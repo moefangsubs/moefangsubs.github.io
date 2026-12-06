@@ -9,7 +9,7 @@
 		"41", "42", "43", "44", "45", "46", "47", "48", "49", "50",
 		"51", "52", "53", "54", "55", "56", "57", "58", "59", "60",
 		"61", "62", "63", "64", "65", "66", "67", "68", "69", "70",
-		"71", "72", "73", "74", "75", "76", "77"
+		"71", "72", "73", "74", "75", "76", "77", "78", "79", "80"
 	],
 	"newUpdateCount": 1,
 	"SpecificUpdate": ["34"],
@@ -1267,6 +1267,57 @@
 			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261027_SR-EndoSakura3.jpg",
 			"subLanguage": "Bahasa Indonesia",
 			"descEpisodeSynopsis": "Rilisan dari MoeFang kali ini adalah Nogiobi dari Endo Sakura.",
+			"nameShow": "SHOWROOM のぎおび"
+		},
+		"78": {
+			"descEpisode": "| 261020 NOGIOBI (Kanagawa Saya)",
+			"descEpsListName": "Kanagawa Saya",
+			"descOnAirDate": "20 Oktober 2026",
+			"memberParticipate": "金川紗耶",
+			"linkHardsub": "https://sfl.gl/DCWC2I",
+			"linkSoftsub": "https://sfl.gl/D5IO",
+			"linkTrakteer": "https://trakteer.id/moefangsubs/reward/showroom-nogiobi-YdEtN",
+			"imageThumbEps": "https://ik.imagekit.io/moearchive/thumb/docrandom/261020_SR-KanagawaSaya.jpg",
+			"imageThumbBig": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261020_SR-KanagawaSaya.jpg",
+			"imageThumbA": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261020_SR-KanagawaSaya1.jpg",
+			"imageThumbB": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261020_SR-KanagawaSaya2.jpg",
+			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261020_SR-KanagawaSaya3.jpg",
+			"subLanguage": "Bahasa Indonesia",
+			"descEpisodeSynopsis": "Rilisan dari MoeFang kali ini adalah Nogiobi dari Kanagawa Saya.",
+			"nameShow": "SHOWROOM のぎおび"
+		},
+		"79": {
+			"descEpisode": "| 261110 NOGIOBI (Ichinose Miku)",
+			"descEpsListName": "Ichinose Miku",
+			"descOnAirDate": "10 November 2026",
+			"memberParticipate": "一ノ瀬美空",
+			"linkHardsub": "https://sfl.gl/NxKkXg",
+			"linkSoftsub": "https://sfl.gl/j5gf6",
+			"linkTrakteer": "https://trakteer.id/moefangsubs/reward/showroom-nogiobi-YdEtN",
+			"imageThumbEps": "https://ik.imagekit.io/moearchive/thumb/docrandom/261110_SR-IchinoseMiku.jpg",
+			"imageThumbBig": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261110_SR-IchinoseMiku.jpg",
+			"imageThumbA": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261110_SR-IchinoseMiku1.jpg",
+			"imageThumbB": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261110_SR-IchinoseMiku2.jpg",
+			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261110_SR-IchinoseMiku3.jpg",
+			"subLanguage": "Bahasa Indonesia",
+			"descEpisodeSynopsis": "Rilisan khusus dari MoeFang kali ini adalah SHOWROOM-nya Ichinose Miku.",
+			"nameShow": "SHOWROOM のぎおび"
+		},
+		"80": {
+			"descEpisode": "| 261113 NOGIOBI (Tomisato Nao)",
+			"descEpsListName": "Tomisato Nao",
+			"descOnAirDate": "13 November 2026",
+			"memberParticipate": "冨里奈央",
+			"linkHardsub": "https://sfl.gl/uAvaVJ06",
+			"linkSoftsub": "https://sfl.gl/TXCxnC",
+			"linkTrakteer": "https://trakteer.id/moefangsubs/reward/showroom-nogiobi-YdEtN",
+			"imageThumbEps": "https://ik.imagekit.io/moearchive/thumb/docrandom/261113_SR-TomisatoNao.jpg",
+			"imageThumbBig": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261113_SR-TomisatoNao.jpg",
+			"imageThumbA": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261113_SR-TomisatoNao1.jpg",
+			"imageThumbB": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261113_SR-TomisatoNao2.jpg",
+			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/261113_SR-TomisatoNao3.jpg",
+			"subLanguage": "Bahasa Indonesia",
+			"descEpisodeSynopsis": "Rilisan dari MoeFang kali ini adalah Nogiobi dari Tomisato Nao.",
 			"nameShow": "SHOWROOM のぎおび"
 		}
 	}

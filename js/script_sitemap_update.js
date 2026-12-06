@@ -272,7 +272,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         // ====================================================
         if (blogUpdateContainer) {
             try {
-                const blogRes = await fetch(`https://full.diskon.cloud/~moefa404/store/data/blog/index.json${cacheBuster}`);
+                const blogRes = await fetch(`https://site.diskon.cloud/~moefa404/store/data/blog/index.json${cacheBuster}`);
                 if (blogRes.ok) {
                     const blogPosts = await blogRes.json();
                     if (Array.isArray(blogPosts) && blogPosts.length > 0) {
