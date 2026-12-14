@@ -2,7 +2,7 @@
 	"url": "livestream",
 	"nameShowTitle": "Live Streaming",
 	"availableEpisode": [
-		"230124", "250331", "260225"
+		"230124", "250331", "260225", "260916"
 	],
 	"IMGSitemap": "https://ik.imagekit.io/moearchive/menu-button/newbanner_docrandom_livestream.png",
 	"episodes": {
@@ -56,6 +56,25 @@
 			"subLanguage": "Indonesia",
 			"descEpisodeSynopsis": "Dalam siaran langsung perayaan perilisan \"Sakusatsu VOL.01\", Yamashita Shizuki dan Matono Mio membahas foto yang ada di Sakusatsu hingga momen menarik di dalamnya.",
 			"nameShow": "『櫻撮VOL.01』 発売記念生配信"
+		},
+		"260916": {
+			"descEpisode": "| 260916 SHOWROOM Sato Yuu & Guest Kanemura Miku",
+			"descEpsListName": "Sato Yuu",
+			"descOnAirDate": "16 September 2026",
+			"memberParticipate": "佐藤優羽、金村美玖",
+			"linkHardsub": "https://sfl.gl/Qx5zeC",
+			"linkSoftsub": "https://sfl.gl/cUthp",
+			"linkTrakteer": "https://trakteer.id/moefangsubs/reward/showroom-nogiobi-YdEtN",
+			"filePassword": "HBDYuu!",
+			"imageThumbEps": "https://ik.imagekit.io/moearchive/thumb/docrandom/260916_SR-SatoYuu.jpg",
+			"imageThumbBig": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/260916_SR-SatoYuu.jpg",
+			"imageThumbA": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/260916_SR-SatoYuu1.jpg",
+			"imageThumbB": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/260916_SR-SatoYuu2.jpg",
+			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/260916_SR-SatoYuu3.jpg",
+			"imageThumbD": "https://ik.imagekit.io/mLsKqNSuB/post/showroom/260916_SR-SatoYuu4.jpg",
+			"subLanguage": "Indonesia",
+			"descEpisodeSynopsis": "Dalam siaran langsung SHOWROOM perayaan ulang tahun ke-20 Sato Yuu dari Hinatazaka46, senpainya Kanemura Miku yang kebetulan lahir pada tanggal yang sama turut hadir sebagai bintang tamu kejutan. Keduanya berbincang hangat dan merayakan momen pertambahan usia bersama para penggemar.",
+			"nameShow": "SHOWROOM 日向坂46 佐藤優羽 生誕記念配信"
 		}
 	}
 }

@@ -1,0 +1,36 @@
+{
+	"url": "soko-magattara-sakurazaka",
+	"nameShowTitle": "Soko Magattara, Sakurazaka?",
+	"nameShow": "そこ曲がったら、櫻坂？",
+	"descSynopsis": "\"Soko Magattara, Sakurazaka?\" merupakan program variety show utama dari Sakurazaka46 yang dipandu oleh duo komedian Tsuchida Teruyuki dan Sawabe Yuu (Haraichi). Acara ini menghadirkan beragam segmen hiburan, permainan studio, hingga tantangan luar ruangan yang menampilkan pesona dan karakter unik para member Sakurazaka46.",
+	"availableEpisode": [
+		"310", "311"
+	],
+	"IMGSitemap": "https://ik.imagekit.io/moearchive/menu-button/newbanner_var_sokosaku.png",
+	"IMGThumbnailEps": "https://ik.imagekit.io/moearchive/thumb/variety/sokosaku{{eps}}.jpg",
+	"imageThumbBigPattern": "https://ik.imagekit.io/mLsKqNSuB/post/sokosaku/sokosaku{{eps}}.jpg",
+	"imageThumbAPattern": "https://ik.imagekit.io/mLsKqNSuB/post/sokosaku/sokosaku{{eps}}a.jpg",
+	"imageThumbBPattern": "https://ik.imagekit.io/mLsKqNSuB/post/sokosaku/sokosaku{{eps}}b.jpg",
+	"imageThumbCPattern": "https://ik.imagekit.io/mLsKqNSuB/post/sokosaku/sokosaku{{eps}}c.jpg",
+	"imageThumbDPattern": "https://ik.imagekit.io/mLsKqNSuB/post/sokosaku/sokosaku{{eps}}d.jpg",
+	"linkTrakteer": "https://trakteer.id/moefangsubs/reward/soko-magattara-sakurazaka-HiM6M",
+	"filePassword": "BelokDiSitu?Saku-SawabeTsuchida",
+	"episodes": {
+		"310": {
+			"descEpisode": "| Episode 310",
+			"descOnAirDate": "8 November 2026",
+			"memberParticipate": "櫻坂46",
+			"linkHardsub": "https://sfl.gl/lwRT8",
+			"linkSoftsub": "https://sfl.gl/mFNYN",
+			"descEpisodeSynopsis": "Episode kali ini menampilkan bagian pertama dari \"Pertarungan Pembuktian Kesempurnaan!\". Delapan member yang sebelumnya terpilih sebagai sosok sempurna oleh Odakura Reina diuji kemampuannya melawan member lain melalui tantangan sekali berhasil, uji ketelitian observasi, hingga simulasi cara menolak ajakan atasan dengan sopan."
+		},
+		"311": {
+			"descEpisode": "| Episode 311",
+			"descOnAirDate": "15 November 2026",
+			"memberParticipate": "櫻坂46",
+			"linkHardsub": "https://sfl.gl/ZbMOPxd",
+			"linkSoftsub": "https://sfl.gl/nKTG9P8",
+			"descEpisodeSynopsis": "Melanjutkan babak penentuan dari \"Pertarungan Pembuktian Kesempurnaan!\", kedelapan member terpilih kembali diuji demi mempertahankan gelar mereka. Mereka harus menghadapi berbagai tantangan heboh mulai dari ulasan makanan ekstrem, uji daya ingat, hingga permainan kerja sama tim yang penuh kekacauan di studio."
+		}
+	}
+}
