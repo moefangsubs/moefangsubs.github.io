@@ -8,7 +8,7 @@
 		"220726", "220728", "220721", "220902", "220910", "221213", "230418", "230627", "230901", "230902", "231117",
 		"231122", "240223", "240103", "240721", "250102", "250816", "250713", "250729", "250731", "231025", 
 		"251221", "251225", "251230", "251231", 
-		"260410", "260418", "260425", "260627", "260722", "260925"
+		"260410", "260418", "260425", "260627", "260722", "260925", "261120", "261204"
 	],
 	"IMGSitemap": "https://ik.imagekit.io/moearchive/menu-button/newbanner_docrandom_random.png",
 	"episodes": {
@@ -790,6 +790,40 @@
 			"imageThumbD": "https://ik.imagekit.io/mLsKqNSuB/post/random/260925-aobazaka46-sakamichi-senbatsu-d.jpg",
 			"descEpisodeSynopsis": "Menyambut dibukanya pendaftaran audisi grup baru Aobazaka46, diumumkan formasi 15 member Sakamichi Senbatsu gabungan dari Nogizaka46, Sakurazaka46, dan Hinatazaka46 yang membawakan lagu tema 'Audition'. Video ini memperlihatkan kilas balik perjalanan audisi masing-masing member hingga penunjukan Inoue Nagi sebagai center.",
 			"nameShow": "坂道選抜 「Audition」フォーメーション発表"
+		},
+		"261120": {
+			"descEpisode": "| 261120 Kawasaki Touring - Wakatsuki Yumi x Higuchi Hina Part 1",
+			"descEpsListName": "261120",
+			"descOnAirDate": "20 November 2026",
+			"memberParticipate": "若月佑美、樋口日奈",
+			"linkHardsub": "https://sfl.gl/AT5avKEg",
+			"linkTrakteer": "https://trakteer.id/moefangsubs/reward/kawasaki-wakatsuki-yumi-x-higuchi-hina-touring-9Rcki",
+			"filePassword": "wakaXchima-touring",
+			"imageThumbEps": "https://ik.imagekit.io/moearchive/thumb/docrandom/261120-waka-chima-p1.jpg",
+			"imageThumbBig": "https://ik.imagekit.io/mLsKqNSuB/post/random/261120-waka-chima-p1.jpg",
+			"imageThumbA": "https://ik.imagekit.io/mLsKqNSuB/post/random/261120-waka-chima-p1a.jpg",
+			"imageThumbB": "https://ik.imagekit.io/mLsKqNSuB/post/random/261120-waka-chima-p1b.jpg",
+			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/random/261120-waka-chima-p1c.jpg",
+			"imageThumbD": "https://ik.imagekit.io/mLsKqNSuB/post/random/261120-waka-chima-p1d.jpg",
+			"descEpisodeSynopsis": "Dalam bagian pertama kolaborasi kanal YouTube Kawasaki Motors Japan ini, dua rekan satu generasi eks-Nogizaka46, Wakatsuki Yumi dan Higuchi Hina, melakukan perjalanan touring mengendarai motor kesayangan mereka mengelilingi kawasan Danau Fuji Lima di Yamanashi sembari menikmati kuliner lokal serta keindahan panorama Gunung Fuji.",
+			"nameShow": "若月佑美さんがツーリング仲間の樋口日奈さんと山梨ツーリング旅！"
+		},
+		"261204": {
+			"descEpisode": "| 261204 Kawasaki Touring - Wakatsuki Yumi x Higuchi Hina Part 2",
+			"descEpsListName": "261204",
+			"descOnAirDate": "4 Desember 2026",
+			"memberParticipate": "若月佑美、樋口日奈",
+			"linkHardsub": "https://sfl.gl/xwFZD",
+			"linkTrakteer": "https://trakteer.id/moefangsubs/reward/kawasaki-wakatsuki-yumi-x-higuchi-hina-touring-9Rcki",
+			"filePassword": "wakaXchima-touring",
+			"imageThumbEps": "https://ik.imagekit.io/moearchive/thumb/docrandom/261204-waka-chima-p2.jpg",
+			"imageThumbBig": "https://ik.imagekit.io/mLsKqNSuB/post/random/261204-waka-chima-p2.jpg",
+			"imageThumbA": "https://ik.imagekit.io/mLsKqNSuB/post/random/261204-waka-chima-p2a.jpg",
+			"imageThumbB": "https://ik.imagekit.io/mLsKqNSuB/post/random/261204-waka-chima-p2b.jpg",
+			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/random/261204-waka-chima-p2c.jpg",
+			"imageThumbD": "https://ik.imagekit.io/mLsKqNSuB/post/random/261204-waka-chima-p2d.jpg",
+			"descEpisodeSynopsis": "Melanjutkan perjalanan touring di bagian kedua, Wakatsuki Yumi dan Higuchi Hina menyusuri kawasan Danau Yamanaka sambil menikmati panorama musim gugur serta pemandangan matahari terbenam yang memukau dari gardu pandang, sebelum menutup perjalanan dengan bersantai menikmati hidangan penutup bersama.",
+			"nameShow": "山中湖からみる夕日に感動！若月佑美×樋口日奈、秋の絶景にうっとり"
 		}
 	}
 }

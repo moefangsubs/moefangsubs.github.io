@@ -1,5 +1,20 @@
 [
 	{
+	"date": "261214",
+	"updates": [
+		{"showId": "nogizaka-koujichuu", "eps": "215"},
+		{"showId": "nogizaka-otameshichuu", "eps": "67"},
+		{"showId": "nogizaka-otameshichuu", "eps": "68"},
+		{"showId": "nogizaka-otameshichuu", "eps": "69"},
+		{"showId": "soko-magattara-sakurazaka", "eps": "310"},
+		{"showId": "soko-magattara-sakurazaka", "eps": "311"},
+		{"showId": "hinatazaka-de-aimashou", "eps": "239"},
+		{"showId": "livestream", "eps": "260916"},
+		{"showId": "random-subs", "eps": "261120"},
+		{"showId": "random-subs", "eps": "261204"}
+		]
+	},
+	{
 	"date": "261206",
 	"updates": [
 		{"showId": "nogizaka-star-tanjou-six", "eps": "65"},

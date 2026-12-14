@@ -1,0 +1,28 @@
+{
+	"url": "hinatazaka-de-aimashou",
+	"nameShowTitle": "Hinatazaka de Aimashou",
+	"nameShow": "日向坂で会いましょう",
+	"descSynopsis": "\"Hinatazaka de Aimashou\" merupakan program variety show utama dari Hinatazaka46 yang dipandu oleh duo komedian Audrey (Wakabayashi Masayasu dan Kasuga Toshiaki). Acara ini menyuguhkan beragam tantangan komedi, kompetisi studio, dan segmen khas yang menonjolkan kekompakan serta keceriaan para member Hinatazaka46.",
+	"availableEpisode": [
+		"239"
+	],
+	"IMGSitemap": "https://ik.imagekit.io/moearchive/menu-button/newbanner_var_hinaai.png",
+	"IMGThumbnailEps": "https://ik.imagekit.io/moearchive/thumb/variety/hinaai{{eps}}.jpg",
+	"imageThumbBigPattern": "https://ik.imagekit.io/mLsKqNSuB/post/hinaai/hinaai{{eps}}.jpg",
+	"imageThumbAPattern": "https://ik.imagekit.io/mLsKqNSuB/post/hinaai/hinaai{{eps}}a.jpg",
+	"imageThumbBPattern": "https://ik.imagekit.io/mLsKqNSuB/post/hinaai/hinaai{{eps}}b.jpg",
+	"imageThumbCPattern": "https://ik.imagekit.io/mLsKqNSuB/post/hinaai/hinaai{{eps}}c.jpg",
+	"imageThumbDPattern": "https://ik.imagekit.io/mLsKqNSuB/post/hinaai/hinaai{{eps}}d.jpg",
+	"linkTrakteer": "https://trakteer.id/moefangsubs/reward/hinatazaka-de-aimashou-fWQeR",
+	"filePassword": "MariBertemuHinatazaka-Audrey",
+	"episodes": {
+		"239": {
+			"descEpisode": "| Episode 239",
+			"descOnAirDate": "3 Desember 2023",
+			"memberParticipate": "日向坂46",
+			"linkHardsub": "https://sfl.gl/9xxMGQBD",
+			"linkSoftsub": "https://sfl.gl/MTUnXY",
+			"descEpisodeSynopsis": "Episode spesial kelulusan Ushio Sarina yang mengusung tema angka keberuntungannya, yaitu angka 8. Bersama para member Hinatazaka46, MC Audrey, serta bintang tamu Jumbo Takao dari Rainbow, mereka menantang berbagai permainan seru seputar angka 8 untuk melepas kelulusan Sarina dengan penuh keceriaan."
+		}
+	}
+}

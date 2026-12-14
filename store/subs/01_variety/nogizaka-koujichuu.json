@@ -9,7 +9,7 @@
 		"101", "未公開_139_140",
 		"172", "173","183", "184", "190", "191", "192", "198", "199", "200",
 		"未公開_230", "253", "未公開_267", "未公開_268_269",
-		"201", "202", "203"
+		"201", "202", "203", "215"
 	],
 	"IMGSitemap" : "https://ik.imagekit.io/moearchive/menu-button/newbanner_var_koujichuu.png",
 	"episodes": {
@@ -288,6 +288,22 @@
 			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/koujichuu/koujichuu203c.jpg",
 			"imageThumbD": "https://ik.imagekit.io/mLsKqNSuB/post/koujichuu/koujichuu203d.jpg",
 			"descEpisodeSynopsis": "Tur pembersihan poin hukuman di Okinawa memasuki babak penentuan melalui kuis Kompetisi Selera Oleh-Oleh khas Okinawa dengan anggaran lima ribu yen di Depot Island. Namun, permainan sesungguhnya yang dinilai adalah ketepatan waktu untuk kembali dalam batas waktu lima belas menit. Episode ini ditutup dengan pengumuman hasil akhir perolehan poin hukuman dan pengumuman formasi member senbatsu untuk single ke-23."
+		},
+		"215": {
+			"descEpisode": "| Episode 215",
+			"descOnAirDate": "15 Juli 2019",
+			"memberParticipate": "乃木坂46",
+			"linkHardsub": "https://sfl.gl/HUIaayu",
+			"linkSoftsub": "https://sfl.gl/3zdai3o",
+			"linkTrakteer": "https://trakteer.id/moefangsubs/showcase/nogizaka-koujichuu-kLpTE",
+			"filePassword": "Koujichuu_Bananaman",
+			"imageThumbEps": "https://ik.imagekit.io/moearchive/thumb/variety/koujichuu215.jpg",
+			"imageThumbBig": "https://ik.imagekit.io/mLsKqNSuB/post/koujichuu/koujichuu215.jpg",
+			"imageThumbA": "https://ik.imagekit.io/mLsKqNSuB/post/koujichuu/koujichuu215a.jpg",
+			"imageThumbB": "https://ik.imagekit.io/mLsKqNSuB/post/koujichuu/koujichuu215b.jpg",
+			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/koujichuu/koujichuu215c.jpg",
+			"imageThumbD": "https://ik.imagekit.io/mLsKqNSuB/post/koujichuu/koujichuu215d.jpg",
+			"descEpisodeSynopsis": "Episode kali ini menampilkan bagian kedua dari proyek \"Kore Nara Katareru Grand Prix 2019\", di mana Kubo Shiori mempresentasikan kecintaan mendalamnya terhadap lagu-lagu Nogizaka46 yang berlanjut ke sesi kuis tebak intro sengit melawan Bananaman. Di penghujung acara, diumumkan pula formasi anggota senbatsu untuk single ke-24 Nogizaka46."
 		},
 		"未公開_230": {
 			"descEpisode": "| Episode 230 未公開",
