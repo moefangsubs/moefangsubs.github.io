@@ -1,5 +1,11 @@
 [
 	{
+	"date": "261218",
+	"updates": [
+		{"showId": "concert", "eps": "15"}
+		]
+	},
+	{
 	"date": "261214",
 	"updates": [
 		{"showId": "nogizaka-koujichuu", "eps": "215"},
