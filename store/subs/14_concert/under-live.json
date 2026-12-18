@@ -2,13 +2,16 @@
 	"url": "under-live",
 	"nameShowTitle": "Under Live",
 	"availableEpisode": [
-		"01", "02", "03", "04", "05", "06", "07", "08", "09", "10",
-		"11", "12", "13", "14", "15", "16", "17"
+		"2021",
+		"28",
+		"32", "33", "34", "35",
+		"36_2", "36_3", "37", "38", "39", "40_1", "40_2", "40_3",
+		"41_2", "41_3", "42", "43_1"
 	],
 	"newUpdateCount": 1,
 	"IMGSitemap": "https://ik.imagekit.io/moearchive/menu-button/newbanner_other_perform_underlive.png",
 	"episodes": {
-		"01": {
+		"2021": {
 			"descEpisode": "| Nogizaka46 Under Live 2021 (Miria & Junna Graduation)",
 			"descEpsListName": "2021",
 			"descOnAirDate": "26 Mei 2021",
@@ -24,7 +27,7 @@
 			"descEpisodeSynopsis": "Rilisan khusus untuk supporter kali ini adalah Nogizaka Under Live 2021! Ya, seperti yang sudah kita tahu bahwa Under Live ini adalah penampilan terakhir dari Watanabe Miria & Ito Junna sebagai bagian dari member Nogizaka46. Berbeda dengan under live sebelumnya, kali ini diadakan tanpa kehadiran para penonton.",
 			"nameShow": "乃木坂46 アンダーライブ 2021"
 		},
-		"02": {
+		"28": {
 			"descEpisode": "| Nogizaka46 28thSG Underlive 2021 (Terada Ranze Graduation)",
 			"descEpsListName": "28SG",
 			"descOnAirDate": "28 Oktober 2021",
@@ -40,7 +43,7 @@
 			"descEpisodeSynopsis": "Rilisan khusus untuk supporter kali ini adalah Nogizaka 28thSG Underlive 2021! Ya, seperti yang sudah kita tahu bahwa Underlive ini adalah penampilan terakhir dari Terada Ranze sebagai bagian dari member Nogizaka46. Berbeda dengan under live sebelumnya, kali ini dihadiri para penonton meskipun menerapkan protokol kesehatan pencegahan Corona.",
 			"nameShow": "乃木坂46 28th SG アンダーライブ"
 		},
-		"03": {
+		"32": {
 			"descEpisode": "| Nogizaka46 32ndSG Underlive",
 			"descEpsListName": "32SG",
 			"descOnAirDate": "27 April 2023",
@@ -56,7 +59,7 @@
 			"descEpisodeSynopsis": "Underlive pada single ke-32 \"Hito wa Yume o Nido Miru\" menandakan partisipasi gen-5 yang tidak masuk senbatsu untuk pertama kalinya. Serangkaian penampilan di berbagai kota, berakhir kembali di Tokyo dan tayangan streaming hanya tersedia pada DAY 2 ini. Tidak hanya fresh, tapi juga kita melihat Underlive yang mulai dipimpin oleh gen-3.",
 			"nameShow": "乃木坂46 32nd SG アンダーライブ"
 		},
-		"04": {
+		"33": {
 			"descEpisode": "| Nogizaka46 33rdSG Underlive",
 			"descEpsListName": "33SG",
 			"descOnAirDate": "1 Oktober 2023",
@@ -72,7 +75,7 @@
 			"descEpisodeSynopsis": "Di bulan ini, MoeFang mencoba menggarap konten supporter spesial dengan garapan konser 33rdSG Underlive DAY 3 yang diadakan di Yokohama Arena, dan juga termasuk Jikochuu Produce-nya di DAY 1 dan DAY 2. Underlive ini diklaim sebagai konser Underlive terbesar dibandingkan sebelumnya.",
 			"nameShow": "乃木坂46 33rd SG アンダーライブ"
 		},
-		"05": {
+		"34": {
 			"descEpisode": "| Nogizaka46 34thSG Underlive",
 			"descEpsListName": "34SG",
 			"descOnAirDate": "27 Januari 2024",
@@ -88,7 +91,7 @@
 			"descEpisodeSynopsis": "Pada 27 November, member under group Nogizaka46 mengadakan konser final ‘34thSG Under Live’ di Pia Arena MM, Kanagawa, dengan 30.000 penggemar yang hadir selama tiga hari dan penayangan daring di hari terakhir. Konser ini menampilkan lagu-lagu dari single terbaru \"Monopoly,\" termasuk penampilan dari 14 member under, seperti Nakanishi Aruno yang memimpin dengan semangat, memulai lagu pembuka “Machine Gun Rain” dalam kostum merah yang mencolok. Di konser ini, member menampilkan lagu-lagu penuh energi, diiringi tarian, drum session, serta panggung bertema yang berbeda dari konser biasa. Aruno mengungkapkan harapannya untuk menjadikan under live ini “terbaik” dan menutup konser dengan lagu \"Omoide ga Tomaranakunaru\" penuh senyum ceria setelah lagu sebelumnya “Actually...” yang lebih serius. Dalam encore yang hangat, para member tampil dekat dengan penonton, dan fans memberikan dukungan luar biasa dengan nyanyian bersama “Nogizaka no Uta.” Konser berakhir emosional ketika Aruno dan member lain, berpegangan tangan, mengucapkan terima kasih kepada penggemar dalam suara mereka sendiri tanpa mikrofon, menandai penutupan tiga hari konser dengan penuh kesan.",
 			"nameShow": "乃木坂46 34th SG アンダーライブ"
 		},
-		"06": {
+		"35": {
 			"descEpisode": "| Nogizaka46 35thSG Underlive",
 			"descEpsListName": "35SG",
 			"descOnAirDate": "9 Juni 2024",
@@ -104,7 +107,7 @@
 			"descEpisodeSynopsis": "Pada 9 Juni, konser akhir '35thSG Under Live' dari Nogizaka46 digelar di Ariake Arena, menampilkan lagu-lagu dari single ke-35 “Chance wa Byoudou”. Untuk pertama kalinya, konser ini hanya diikuti oleh member generasi ke-4 dan ke-5. Selama tiga hari, para member memukau penonton dengan tarian, nyanyian, dan interaksi penuh semangat. Pada hari terakhir, Tsutsui Ayame, sang pemimpin, menyampaikan tekad kuatnya untuk mempertahankan semangat tim dan menginspirasi perubahan. Konser diisi berbagai unit performance dan kegiatan menarik yang melibatkan permainan fisik, memperlihatkan sisi unik setiap member. Ayame menyatakan mimpinya untuk menjadi “agen perubahan” di Nogizaka46, dan menutup acara dengan lagu \"Shadougawa\", penuh emosi dan semangat. Penampilan encore termasuk \"Jumping Joker Flash\", sementara keseluruhan konser menunjukkan tekad mereka untuk meneruskan warisan para senior sambil meraih masa depan yang lebih besar di bawah bendera Nogizaka46.",
 			"nameShow": "乃木坂46 35th SG アンダーライブ"
 		},
-		"07": {
+		"36_2": {
 			"descEpisode": "| Nogizaka46 36thSG Underlive DAY 2",
 			"descEpsListName": "36SG Day 2",
 			"descOnAirDate": "19 November 2024",
@@ -120,7 +123,7 @@
 			"descEpisodeSynopsis": "36th SG Under Live Nogizaka46 digelar dalam format tur setelah 2 tahun, dengan 11 pertunjukan di 5 kota. Dipimpin oleh Okuda Iroha sebagai under center, konser ini menampilkan setlist inovatif dengan konsep menonjolkan keunikan tiap member. Puncaknya, Okuda menutup pertunjukan dengan penuh emosi, menegaskan perjalanan dan tekadnya sebagai pemimpin. Acara ini juga menjadi momen spesial bagi Hazuki Mukai yang akan lulus dari grup.",
 			"nameShow": "乃木坂46 36thSG アンダーライブ 神奈川公演 DAY 2"
 		},
-		"08": {
+		"36_3": {
 			"descEpisode": "| Nogizaka46 36thSG Underlive DAY 3",
 			"descEpsListName": "36SG Day 3",
 			"descOnAirDate": "20 November 2024",
@@ -136,7 +139,7 @@
 			"descEpisodeSynopsis": "36th SG Under Live Nogizaka46 digelar dalam format tur setelah 2 tahun, dengan 11 pertunjukan di 5 kota. Dipimpin oleh Okuda Iroha sebagai under center, konser ini menampilkan setlist inovatif dengan konsep menonjolkan keunikan tiap member. Puncaknya, Okuda menutup pertunjukan dengan penuh emosi, menegaskan perjalanan dan tekadnya sebagai pemimpin. Acara ini juga menjadi momen spesial bagi Hazuki Mukai yang akan lulus dari grup.",
 			"nameShow": "乃木坂46 36thSG アンダーライブ 神奈川公演 DAY 3"
 		},
-		"09": {
+		"37": {
 			"descEpisode": "| Nogizaka46 37thSG Underlive DAY 3",
 			"descEpsListName": "37SG Day 3",
 			"descOnAirDate": "30 Januari 2025",
@@ -152,7 +155,7 @@
 			"descEpisodeSynopsis": "Nogizaka46 menggelar 37th SG Under Live pada 30 Januari di Makuhari Messe, menampilkan lagu \"Sore Made no Yuuyo\" dari single ke-37. Konser 3 hari ini dipimpin oleh Tomisato Nao sebagai center, dengan berbagai pertunjukan spektakuler yang memukau penonton, termasuk konsep tanpa tarian dan solo performance yang menampilkan sisi baru setiap member. Sorotan utama adalah pidato emosional Tomisato yang mengungkapkan pertumbuhannya sebagai idol serta rasa terima kasihnya kepada member dan penggemar.",
 			"nameShow": "乃木坂46 37thSG アンダーライブ DAY3"
 		},
-		"10": {
+		"38": {
 			"descEpisode": "| Nogizaka46 38thSG Underlive & Sato Kaede Graduation Ceremony",
 			"descEpsListName": "38SG",
 			"descOnAirDate": "5 April 2025",
@@ -168,7 +171,7 @@
 			"descEpisodeSynopsis": "Konser yang digelar pada 5 Juni di Pia Arena MM ini menampilkan sembilan member Under, dengan Shibata Yuna sebagai center untuk lagu Under \"Koukanshinkei Yuui\", sekaligus memimpin penampilan nonstop berdurasi 1 jam 20 menit. Konser ini juga menjadi panggung perpisahan bagi Sato Kaede yang menggelar upacara kelulusannya dengan penuh haru, membawakan lagu solo dan berduet dengan rekan satu angkatannya. Acara ini turut berkolaborasi dengan festival musik baru di Yokohama serta menampilkan karya seni kolase perjalanan Under Live. Momentum ini menandai akhir era bagi Sato dan awal baru dengan bergabungnya generasi ke-6, yang debutnya digelar sehari setelah konser.",
 			"nameShow": "乃木坂46 38thSG アンダーライブ & 佐藤楓卒業セレモニー"
 		},
-		"11": {
+		"39": {
 			"descEpisode": "| Nogizaka46 39thSG Underlive",
 			"descEpsListName": "39SG",
 			"descOnAirDate": "9 Oktober 2025",
@@ -184,7 +187,7 @@
 			"descEpisodeSynopsis": "Pertunjukan final '39thSG Under Live' Nogizaka46 digelar pada 9 Oktober di Yokohama BUNTAI. Dipimpin oleh Kanagawa Saya, 12 member menyajikan panggung yang energik, menampilkan segmen unik seperti \"39 Block\" dan medley \"Hot! Cool! Sexy!\", yang berpuncak pada lagu utama mereka, \"Fudoutoku na Natsu\". ",
 			"nameShow": "乃木坂46 39thSG アンダーライブ"
 		},
-		"12": {
+		"40_1": {
 			"descEpisode": "| Nogizaka46 40thSG Underlive DAY 1 (Matsuo Miyu Graduation Ceremony)",
 			"descEpsListName": "40SG DAY 1",
 			"descOnAirDate": "19 Desember 2025",
@@ -200,7 +203,7 @@
 			"descEpisodeSynopsis": "Nogizaka46 kembali menggelar 40thSG Under Live di Nippon Budokan setelah lima tahun, dimulai dengan pertunjukan tanggal 19 Desember yang menjadi momen upacara kelulusan Matsuo Miyu. Di hadapan penonton yang memadati venue dengan cahaya penlight warna turkis dan putih, Matsuo tampil anggun mengenakan gaun biru muda saat membacakan surat berisi rasa terima kasihnya kepada para penggemar. Ia kemudian mewujudkan impiannya dengan menyanyikan \"Kimi wa Boku to Awanai Hou ga Yokatta no Kana\" bersama seluruh member, serta membawakan lagu \"Hito wa Yume wo Nido Miru\" sebagai double center bersama rekan seangkatannya, Sato Rika.",
 			"nameShow": "乃木坂46 40thSG アンダーライブ"
 		},
-		"13": {
+		"40_2": {
 			"descEpisode": "| Nogizaka46 40thSG Underlive DAY 2 (Yakubo Mio Graduation Ceremony)",
 			"descEpsListName": "40SG DAY 2",
 			"descOnAirDate": "20 Desember 2025",
@@ -216,7 +219,7 @@
 			"descEpisodeSynopsis": "Pada pertunjukan tanggal 20 Desember, upacara kelulusan Yakubo Mio berlangsung penuh haru di tengah lautan cahaya kuning dan merah muda yang memenuhi Budokan. Yakubo mengenang bahwa sepuluh tahun lalu, konser Under Live di tempat yang sama adalah konser Nogizaka46 pertama yang ia saksikan, dan kini ia menutup perjalanannya di panggung legendaris tersebut. Sebagai persembahan terakhir, ia mengubah lagu kelulusan senior yang dihormatinya menjadi \"Mi-o-Ready?\" serta menyanyikan \"Yuujou Pierce\" bersama sahabatnya, Hayashi Runa, dengan mengenakan anting yang serasi.",
 			"nameShow": "乃木坂46 40thSG アンダーライブ"
 		},
-		"14": {
+		"40_3": {
 			"descEpisode": "| Nogizaka46 40thSG Underlive DAY 3",
 			"descEpsListName": "40SG DAY 3",
 			"descOnAirDate": "21 Desember 2025",
@@ -232,7 +235,7 @@
 			"descEpisodeSynopsis": "Hari terakhir konser yang dipimpin oleh Ioki Mao sebagai center menyuguhkan segmen Natal khusus dan format band live pertama dalam sejarah Under Live, memberikan energi baru pada lagu-lagu seperti \"Junsui to wa Nanika?\". Dalam pidatonya, Ioki mengungkapkan tekad kuatnya untuk menjadi sosok yang membuat orang bersyukur ia ada di Nogizaka46, sebelum acara ditutup dengan lagu \"Nogizaka no Uta\" dan pesan perpisahan terakhir dari Matsuo serta Yakubo. Rangkaian konser tiga hari ini diakhiri dengan seruan Ioki agar para penggemar terus menantikan kiprah Nogizaka46 di tahun 2026.",
 			"nameShow": "乃木坂46 40thSG アンダーライブ"
 		},
-		"15": {
+		"41_2": {
 			"descEpisode": "| Nogizaka46 41st SG Underlive DAY 2",
 			"descEpsListName": "41SG DAY 2",
 			"descOnAirDate": "18 Maret 2026",
@@ -248,7 +251,7 @@
 			"descEpisodeSynopsis":"Konser Under Live untuk singel ke-41 Nogizaka46 di Pia Arena MM menandai sejarah baru dengan partisipasi sepuluh member gen-6 untuk pertama kalinya. Dipimpin oleh Okamoto Hina sebagai leader Under single ini, penampilan ini menampilkan kolaborasi segar antara senpai dan kouhai melalui berbagai lagu unit ikonik. Energi luar biasa terpancar saat mereka membawakan lagu dengan aransemen yang memperlihatkan pertumbuhan serta kekompakan seluruh member lintas generasi.",
 			"nameShow": "乃木坂46 41thSG アンダーライブ"
 		},
-		"16": {
+		"41_3": {
 			"descEpisode": "| Nogizaka46 41st SG Underlive DAY 3 ~Sato Rika Graduation Ceremony~",
 			"descEpsListName": "41SG DAY 3",
 			"descOnAirDate": "19 Maret 2026",
@@ -264,7 +267,7 @@
 			"descEpisodeSynopsis":"Hari terakhir konser menjadi momen emosional dengan digelarnya upacara kelulusan Sato Rika di hadapan ribuan penggemar. Suasana haru menyelimuti arena saat Rika menyampaikan pesan perpisahan terakhirnya, sementara seluruh member memberikan penghormatan sebagai bentuk dukungan bagi langkah barunya di luar grup.",
 			"nameShow": "乃木坂46 41thSG アンダーライブ ～佐藤璃果卒業セレモニー～"
 		},
-		"17": {
+		"42": {
 			"descEpisode": "| Nogizaka46 42ndSG Under Live DAY 2",
 			"descEpsListName": "42SG DAY 2",
 			"descOnAirDate": "30 September 2026",
@@ -278,6 +281,38 @@
 			"imageThumbD": "https://ik.imagekit.io/mLsKqNSuB/post/live/42ndunderlive2d.jpg",
 			"descEpisodeSynopsis": "Digelar di Tokyo Gymnasium setelah 9 tahun, '42ndSG Under Live' menampilkan 14 member dengan Ogawa Aya sebagai center lagu 'Fortissimo'. Menghadirkan konsep jalanan yang memukau lewat permainan piano, gitar akustik, drum kaleng, hingga dance energik, setiap member menunjukkan pesonanya masing-masing sebelum ditutup dengan pidato haru penuh tekad dari Ogawa.",
 			"nameShow": "乃木坂46 42ndSG アンダーライブ DAY2"
+		},
+		"43_1": {
+			"descEpisode": "| Nogizaka46 43rdSG Under Live DAY 1",
+			"descEpsListName": "43SG DAY 1",
+			"descOnAirDate": "17 Desember 2026",
+			"memberParticipate": "乃木坂46",
+			"linkHardsub": "",
+			"linkTrakteer": "https://trakteer.id/moefangsubs/reward/nogizaka46-43rd-sg-underlive-EE3Vr",
+			"imageThumbEps": "https://ik.imagekit.io/moearchive/thumb/other/live_underlive43d1.jpg",
+			"imageThumbBig": "https://ik.imagekit.io/mLsKqNSuB/post/live/43rdunderlive1.jpg",
+			"imageThumbA": "https://ik.imagekit.io/mLsKqNSuB/post/live/43rdunderlive1a.jpg",
+			"imageThumbB": "https://ik.imagekit.io/mLsKqNSuB/post/live/43rdunderlive1b.jpg",
+			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/live/43rdunderlive1c.jpg",
+			"imageThumbD": "https://ik.imagekit.io/mLsKqNSuB/post/live/43rdunderlive1d.jpg",
+			"descEpisodeSynopsis": "Digelar di Nippon Budokan pada 17 Desember 2026, hari pertama \"43rdSG Under Live\" menjadi konser penutup Nogizaka46 di tahun 2026 sekaligus awal dari dua hari terakhir Ito Riria di panggung Under Live. Dipimpin oleh dua member gen-3, Ito Riria dan Iwamoto Renka, sebagai W-center dan pemimpin ganda, pertunjukan ini menyuguhkan beragam unit seru seperti kejutan kolaborasi \"Threefold choice\", momen hangat dalam VTR kisah kebersamaan keduanya, hingga penampilan perdana lagu \"Henshuu\". Puncaknya, Ito Riria menyampaikan pidato penuh haru mengenai perjalanannya selama hampir 10 tahun dan kebanggaannya sebagai member Under.",
+			"nameShow": "乃木坂46 43rdSG アンダーライブ DAY1"
+		},
+		"43_2": {
+			"descEpisode": "| Nogizaka46 43rdSG Under Live DAY 2 ~Ito Riria Graduation Ceremony~",
+			"descEpsListName": "43SG DAY 2",
+			"descOnAirDate": "18 Desember 2026",
+			"memberParticipate": "乃木坂46",
+			"linkHardsub": "",
+			"linkTrakteer": "https://trakteer.id/moefangsubs/reward/nogizaka46-43rd-sg-underlive-EE3Vr",
+			"imageThumbEps": "https://ik.imagekit.io/moearchive/thumb/other/live_underlive43d2.jpg",
+			"imageThumbBig": "https://ik.imagekit.io/mLsKqNSuB/post/live/43rdunderlive2.jpg",
+			"imageThumbA": "https://ik.imagekit.io/mLsKqNSuB/post/live/43rdunderlive2a.jpg",
+			"imageThumbB": "https://ik.imagekit.io/mLsKqNSuB/post/live/43rdunderlive2b.jpg",
+			"imageThumbC": "https://ik.imagekit.io/mLsKqNSuB/post/live/43rdunderlive2c.jpg",
+			"imageThumbD": "https://ik.imagekit.io/mLsKqNSuB/post/live/43rdunderlive2d.jpg",
+			"descEpisodeSynopsis": "Hari kedua \"43rdSG Under Live\" di Nippon Budokan pada 18 Desember 2026 menjadi panggung terakhir sekaligus upacara kelulusan bagi member gen-3, Ito Riria. Dibuka dengan \"Sanbanme no Kaze\" oleh W-center Ito Riria dan Iwamoto Renka, konser yang diikuti 15 member Under dari single ke-43 \"Kimi Loss\" ini menampilkan beragam unit seperti \"Just a sec.\", \"Actually...\", hingga \"Otonatachi ni wa Shiji Sarenai\", lalu ditutup dengan pidato penuh tekad dari Iwamoto Renka dan lagu \"Henshuu\". Pada sesi upacara kelulusan, Ito Riria tampil dalam balutan gaun merah tua di tengah lautan cahaya ungu dan merah sambil mengenang perjalanan 10 tahunnya sejak panggung Budokan pertamanya, membawakan lagu solo \"Katai Kara no You ni Dakishimetai\", \"Kaerimichi wa Toomawari Shitaku Naru\", serta menerima pesan haru dari perwakilan tiap generasi sebelum menutup karier idolnya lewat lagu \"My respect\".",
+			"nameShow": "乃木坂46 43rdSG アンダーライブ DAY2 ～伊藤理々杏卒業セレモニー～"
 		}
 	}
 }
