@@ -1,5 +1,12 @@
 [
 	{
+	"date": "261226",
+	"updates": [
+		{"showId": "birthday-live", "eps": "19"},
+		{"showId": "birthday-live", "eps": "20"}
+		]
+	},
+	{
 	"date": "261223",
 	"updates": [
 		{"showId": "concert", "eps": "16"}

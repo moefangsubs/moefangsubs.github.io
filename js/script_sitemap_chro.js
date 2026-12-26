@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------
     // CONFIG & CONSTANTS
     // ----------------------
-    const BASE_URL = 'https://full.diskon.cloud/~moefa404/store/data/news_history';
+    const BASE_URL = 'https://site.diskon.cloud/~moefa404/store/data/news_history';
     const YEARS = Array.from({ length: 2025 - 2012 + 1 }, (_, i) => 2012 + i);
 
     const MONTH_NAMES = [
