@@ -1,0 +1,379 @@
+:root {
+  /* MoeFang Subs exact color tokens dari css/style.css */
+  --moe-shade-min3: #020003;
+  --moe-shade-min2: #18002b;
+  --moe-shade-min1: #2e0052;
+  --moe: #440079;
+  --moe-shade-max1: #5a00a0;
+  --moe-shade-max2: #7000c7;
+  --moe-shade-max3: #8600ef;
+  --moe-tint1: #9103ff;
+  --moe-tint2: #a22bff;
+  --moe-tint3: #b352ff;
+  --moe-tint4: #c479ff;
+  --moe-tint5: #d5a0ff;
+  --moe-tint6: #e7c7ff;
+  --moe-tint7: #f8efff;
+
+  /* 8-bit pixel clip-path exact dari css/style_sitemap_garapan.css */
+  --pixel-clip-path-outer-phone: polygon(0px calc(100% - 35px), 5px calc(100% - 35px), 5px calc(100% - 25px), 10px calc(100% - 25px), 10px calc(100% - 15px), 15px calc(100% - 15px), 15px calc(100% - 10px), 25px calc(100% - 10px), 25px calc(100% - 5px), 35px calc(100% - 5px), 35px 100%, calc(100% - 35px) 100%, calc(100% - 35px) calc(100% - 5px), calc(100% - 25px) calc(100% - 5px), calc(100% - 25px) calc(100% - 10px), calc(100% - 15px) calc(100% - 10px), calc(100% - 15px) calc(100% - 15px), calc(100% - 10px) calc(100% - 15px), calc(100% - 10px) calc(100% - 25px), calc(100% - 5px) calc(100% - 25px), calc(100% - 5px) calc(100% - 35px), 100% calc(100% - 35px), 100% 35px, calc(100% - 5px) 35px, calc(100% - 5px) 25px, calc(100% - 10px) 25px, calc(100% - 10px) 15px, calc(100% - 15px) 15px, calc(100% - 15px) 10px, calc(100% - 25px) 10px, calc(100% - 25px) 5px, calc(100% - 35px) 5px, calc(100% - 35px) 0px, 35px 0px, 35px 5px, 25px 5px, 25px 10px, 15px 10px, 15px 15px, 10px 15px, 10px 25px, 5px 25px, 5px 35px, 0px 35px);
+  --pixel-clip-path-border-phone: polygon(0px calc(100% - 35px), 5px calc(100% - 35px), 5px calc(100% - 25px), 10px calc(100% - 25px), 10px calc(100% - 15px), 15px calc(100% - 15px), 15px calc(100% - 10px), 25px calc(100% - 10px), 25px calc(100% - 5px), 35px calc(100% - 5px), 35px 100%, calc(100% - 35px) 100%, calc(100% - 35px) calc(100% - 5px), calc(100% - 25px) calc(100% - 5px), calc(100% - 25px) calc(100% - 10px), calc(100% - 15px) calc(100% - 10px), calc(100% - 15px) calc(100% - 15px), calc(100% - 10px) calc(100% - 15px), calc(100% - 10px) calc(100% - 25px), calc(100% - 5px) calc(100% - 25px), calc(100% - 5px) calc(100% - 35px), 100% calc(100% - 35px), 100% 35px, calc(100% - 5px) 35px, calc(100% - 5px) 25px, calc(100% - 10px) 25px, calc(100% - 10px) 15px, calc(100% - 15px) 15px, calc(100% - 15px) 10px, calc(100% - 25px) 10px, calc(100% - 25px) 5px, calc(100% - 35px) 5px, calc(100% - 35px) 0px, 35px 0px, 35px 5px, 25px 5px, 25px 10px, 15px 10px, 15px 15px, 10px 15px, 10px 25px, 5px 25px, 5px 35px, 0px 35px, 0px 50%, 5px 50%, 5px 35px, 10px 35px, 10px 25px, 15px 25px, 15px 15px, 25px 15px, 25px 10px, 35px 10px, 35px 5px, calc(100% - 35px) 5px, calc(100% - 35px) 10px, calc(100% - 25px) 10px, calc(100% - 25px) 15px, calc(100% - 15px) 15px, calc(100% - 15px) 25px, calc(100% - 10px) 25px, calc(100% - 10px) 35px, calc(100% - 5px) 35px, calc(100% - 5px) calc(100% - 35px), calc(100% - 10px) calc(100% - 35px), calc(100% - 10px) calc(100% - 25px), calc(100% - 15px) calc(100% - 25px), calc(100% - 15px) calc(100% - 15px), calc(100% - 25px) calc(100% - 15px), calc(100% - 25px) calc(100% - 10px), calc(100% - 35px) calc(100% - 10px), calc(100% - 35px) calc(100% - 5px), 35px calc(100% - 5px), 35px calc(100% - 10px), 25px calc(100% - 10px), 25px calc(100% - 15px), 15px calc(100% - 15px), 15px calc(100% - 25px), 10px calc(100% - 25px), 10px calc(100% - 35px), 5px calc(100% - 35px), 5px 50%, 0px 50%);
+  --pixel-clip-path-outer-desktop: polygon(0px calc(100% - 20px), 4px calc(100% - 20px), 4px calc(100% - 12px), 8px calc(100% - 12px), 8px calc(100% - 8px), 12px calc(100% - 8px), 12px calc(100% - 4px), 20px calc(100% - 4px), 20px 100%, calc(100% - 20px) 100%, calc(100% - 20px) calc(100% - 4px), calc(100% - 12px) calc(100% - 4px), calc(100% - 12px) calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) calc(100% - 12px), calc(100% - 4px) calc(100% - 12px), calc(100% - 4px) calc(100% - 20px), 100% calc(100% - 20px), 100% 20px, calc(100% - 4px) 20px, calc(100% - 4px) 12px, calc(100% - 8px) 12px, calc(100% - 8px) 8px, calc(100% - 12px) 8px, calc(100% - 12px) 4px, calc(100% - 20px) 4px, calc(100% - 20px) 0px, 20px 0px, 20px 4px, 12px 4px, 12px 8px, 8px 8px, 8px 12px, 4px 12px, 4px 20px, 0px 20px);
+  --pixel-clip-path-border-desktop: polygon(0px calc(100% - 20px), 4px calc(100% - 20px), 4px calc(100% - 12px), 8px calc(100% - 12px), 8px calc(100% - 8px), 12px calc(100% - 8px), 12px calc(100% - 4px), 20px calc(100% - 4px), 20px 100%, calc(100% - 20px) 100%, calc(100% - 20px) calc(100% - 4px), calc(100% - 12px) calc(100% - 4px), calc(100% - 12px) calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) calc(100% - 12px), calc(100% - 4px) calc(100% - 12px), calc(100% - 4px) calc(100% - 20px), 100% calc(100% - 20px), 100% 20px, calc(100% - 4px) 20px, calc(100% - 4px) 12px, calc(100% - 8px) 12px, calc(100% - 8px) 8px, calc(100% - 12px) 8px, calc(100% - 12px) 4px, calc(100% - 20px) 4px, calc(100% - 20px) 0px, 20px 0px, 20px 4px, 12px 4px, 12px 8px, 8px 8px, 8px 12px, 4px 12px, 4px 20px, 0px 20px, 0px 50%, 4px 50%, 4px 20px, 8px 20px, 8px 12px, 12px 12px, 12px 8px, 20px 8px, 20px 4px, calc(100% - 20px) 4px, calc(100% - 20px) 8px, calc(100% - 12px) 8px, calc(100% - 12px) 12px, calc(100% - 8px) 12px, calc(100% - 8px) 20px, calc(100% - 4px) 20px, calc(100% - 4px) calc(100% - 20px), calc(100% - 8px) calc(100% - 20px), calc(100% - 8px) calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) calc(100% - 8px), calc(100% - 20px) calc(100% - 8px), calc(100% - 20px) calc(100% - 4px), 20px calc(100% - 4px), 20px calc(100% - 8px), 12px calc(100% - 8px), 12px calc(100% - 12px), 8px calc(100% - 12px), 8px calc(100% - 20px), 4px calc(100% - 20px), 4px 50%, 0px 50%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+html {
+  background: var(--moe-tint7);
+}
+
+body {
+  font-family: "Space Mono", monospace;
+  color: var(--moe);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.jpn {
+  font-family: "M PLUS Rounded 1c", sans-serif !important;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+/* =========================
+   Background Image Sequence (Compositor Layer)
+   ========================= */
+.background-sequence {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.background-fallback {
+  z-index: -1;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.background-canvas-ready .background-fallback {
+  display: none;
+}
+
+.background-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 0, 43, 0.14) 0%,
+    rgba(24, 0, 43, 0.04) 55%,
+    rgba(24, 0, 43, 0.34) 100%
+  );
+}
+
+/* =========================
+   Centered 8-bit Retro Box (cat-acara-border style)
+   ========================= */
+.hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 68px 20px 88px;
+}
+
+.auth-stage {
+  display: flex;
+  width: 100%;
+  max-width: 440px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pixel-box {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+.pixel-box-inner {
+    position: relative;
+    z-index: 2;
+    padding: 40px 28px 36px;
+    background-color: #18002b40;
+    clip-path: var(--pixel-clip-path-outer-phone);
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.pixel-box-border {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--moe-shade-max1);
+  clip-path: var(--pixel-clip-path-border-phone);
+}
+
+.pixel-box h1 {
+    margin: 4px 0 14px;
+    font-family: "Space Mono", monospace;
+    font-size: clamp(21px, 4.8vw, 34px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #e7c7ff;
+    word-break: break-word;
+}
+
+.typewriter-line, .welcome-subtitle {
+    margin: 0 0 24px;
+    color: #ffffff;
+    font-size: clamp(13px, 3vw, 14px);
+    line-height: 1.6;
+    padding: 0pt 20pt;
+}
+
+.typewriter-line {
+  min-height: 46px;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--moe);
+  animation: blink 1s step-end infinite;
+}
+
+.typewriter-cursor.is-hidden {
+  display: none;
+}
+
+.scuba-badge {
+  position: absolute;
+  top: -46px;
+  right: 22px;
+  z-index: 4;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =========================
+   8-bit Retro Buttons (boxs2 style dari css/style.css)
+   ========================= */
+.retro-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 290px;
+    padding: 15px 20px;
+    border-radius: 0;
+    font-size: 20px;
+    /* font-weight: 700; */
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-google {
+  background-color: #ffffff;
+  color: var(--moe-shade-min2);
+  border: 2px solid var(--moe);
+  box-shadow: 4px 4px 0px 0px var(--moe);
+}
+
+.btn-google:hover {
+  background-color: var(--moe-tint6);
+}
+
+.btn-google:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px var(--moe);
+}
+
+.btn-submit {
+  background-color: var(--moe);
+  color: var(--moe-tint7);
+  border: 2px solid var(--moe-shade-min2);
+  box-shadow: 4px 4px 0px 0px var(--moe-shade-min2);
+}
+
+.btn-submit:hover {
+  background-color: var(--moe-shade-max1);
+}
+
+.btn-submit:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px var(--moe-shade-min2);
+}
+
+/* =========================
+   Footer Caption
+   ========================= */
+.site-caption {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.site-caption span {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    color: var(--moe-tint7);
+    text-shadow: 0 1px 4px var(--moe-shade-min3);
+}
+
+.site-caption img {
+    width: 250px;
+    height: auto;
+    position: relative;
+    right: -10px;
+}
+
+/* =========================
+   Message Toast (firebase-auth.js)
+   ========================= */
+.message-area {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 50;
+  margin: 0;
+  width: calc(100% - 32px);
+  max-width: 400px;
+  padding: 12px 18px;
+  border-radius: 0;
+  border: 2px solid var(--moe-shade-min2);
+  box-shadow: 4px 4px 0px 0px var(--moe-shade-min2);
+  background-color: var(--moe);
+  color: var(--moe-tint7);
+  font-family: "Space Mono", monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.message-area.show {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0s;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* =========================
+   Responsive (match style_sitemap_garapan.css breakpoint)
+   ========================= */
+@media (max-width: 767px) {
+  .site-caption {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    align-items: center;
+    text-align: center;
+  }
+
+  .site-caption img {
+    width: 96px;
+  }
+}
+
+@media (min-width: 992px) {
+  .pixel-box-inner {
+    padding: 44px 36px 40px;
+    clip-path: var(--pixel-clip-path-outer-desktop);
+  }
+
+  .pixel-box-border {
+    clip-path: var(--pixel-clip-path-border-desktop);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-btn,
+  .message-area {
+    transition-duration: 0.01ms;
+  }
+
+  .typewriter-cursor {
+    animation: none;
+  }
+}
